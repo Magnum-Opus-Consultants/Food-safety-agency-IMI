@@ -1,0 +1,648 @@
+/* Louis's office website design (IMI website mock-up - DEMO COPY for Department, 6 Nov 2026), its own stylesheet ported 1:1 and
+   scoped under .imi-louis so it applies only to the office pages (/office). Do not restyle here: the look IS the design. */
+/* the IBM Plex fonts from this server (CSP font-src self), as the current office page */
+@font-face { font-family: 'IBM Plex Sans'; src: url('/office/fonts/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/office/fonts/IBMPlexSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/office/fonts/IBMPlexSans-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('/office/fonts/IBMPlexSans-Bold.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/office/fonts/IBMPlexMono-Medium.woff2') format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/office/fonts/IBMPlexMono-SemiBold.woff2') format('woff2'); font-weight: 600 900; font-style: normal; font-display: swap; }
+
+.imi-louis{ --bg:#f3f4f1; --card:#ffffff; --ink:#1d2420; --muted:#5b6660; --line:#d6dad4; --brand:#086430; --brand-ink:#ffffff; --brand-soft:#dcefe3; --yes:#1f7a45; --yes-soft:#d9eee2; --warn:#a15c00; --warn-soft:#f8e8c8; --no:#b3261e; --no-soft:#f9dcd9; --chip:#eceee9;
+  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark){.imi-louis:not([data-theme="light"]){ --bg:#141a17; --card:#1d2521; --ink:#e8ece9; --muted:#9aa6a0; --line:#34403a; --brand:#6fcf97; --brand-ink:#0b1a11; --brand-soft:#1c3427; --yes:#5cc58a; --yes-soft:#1c3427; --warn:#e3a649; --warn-soft:#3a2d12; --no:#f08a82; --no-soft:#3d1c19; --chip:#252e29; color-scheme:dark; }}
+.imi-louis[data-theme="dark"]{ --bg:#141a17; --card:#1d2521; --ink:#e8ece9; --muted:#9aa6a0; --line:#34403a; --brand:#6fcf97; --brand-ink:#0b1a11; --brand-soft:#1c3427; --yes:#5cc58a; --yes-soft:#1c3427; --warn:#e3a649; --warn-soft:#3a2d12; --no:#f08a82; --no-soft:#3d1c19; --chip:#252e29; color-scheme:dark; }
+.imi-louis, .imi-louis *{box-sizing:border-box}
+.imi-louis{margin:0;padding:0}
+.imi-louis{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:hidden;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px}
+.imi-louis button, .imi-louis select, .imi-louis input, .imi-louis textarea{font:inherit}
+.imi-louis .wrap{max-width:1400px;margin:0 auto}
+.imi-louis .banner{font:500 12px var(--mono);background:var(--warn-soft);color:var(--warn);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.imi-louis header.top{padding:18px 0 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.imi-louis header.top h1{font-size:22px;margin:0;font-weight:600;letter-spacing:-.01em}
+.imi-louis header.top h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.imi-louis .topright{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:flex-end}
+.imi-louis .datasw{display:inline-flex;border:2px solid var(--brand);border-radius:8px;overflow:hidden}
+.imi-louis .datasw button{border:0;background:var(--card);color:var(--brand);font:600 14px var(--font);padding:0 12px;min-height:40px;cursor:pointer}
+.imi-louis .datasw button.on{background:var(--brand);color:var(--brand-ink)}
+.imi-louis .rolebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.imi-louis .rolebox label{font-size:13px;font-weight:500;color:var(--muted)}
+.imi-louis .rolebox select{min-height:44px;font-size:15px;max-width:100%}
+.imi-louis nav.tabs{display:flex;flex-wrap:wrap;gap:2px;overflow-x:visible;border-bottom:2px solid var(--line);margin-bottom:12px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:thin}
+.imi-louis nav.tabs button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:500 15px var(--font);padding:12px 14px;min-height:46px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.imi-louis nav.tabs button:hover{color:var(--ink)}
+.imi-louis nav.tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.imi-louis nav.tabs button.locked, .imi-louis .moremenu button.locked{opacity:.6}
+.imi-louis .moremenu{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.imi-louis .moremenu[hidden]{display:none}
+.imi-louis .moremenu button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;min-height:44px;padding:0 14px;font:500 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.imi-louis .moremenu button[aria-selected="true"]{border-color:var(--brand);color:var(--brand);font-weight:600}
+.imi-louis .moremenu .cnt{font:500 11px var(--mono);color:var(--muted)}
+.imi-louis .subtabs{display:flex;flex-wrap:wrap;gap:0;margin:0 0 14px;border:2px solid var(--brand);border-radius:8px;overflow:hidden;max-width:980px}
+.imi-louis .subtabs button{flex:1 1 300px;border:0;background:var(--card);color:var(--brand);font:600 16px var(--font);padding:12px 18px;min-height:48px;cursor:pointer;text-align:left}
+.imi-louis .subtabs button small{display:block;font:500 12px var(--font);color:var(--muted)}
+.imi-louis .subtabs button.on{background:var(--brand);color:var(--brand-ink)}
+.imi-louis .subtabs button.on small{color:var(--brand-ink);opacity:.85}
+.imi-louis .notes p{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.imi-louis .hasrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 80px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.imi-louis .hasrow input{width:110px;text-align:right}
+.imi-louis nav.tabs .cnt{font:500 11px var(--mono);background:var(--chip);color:var(--muted);border-radius:99px;padding:1px 7px}
+.imi-louis button:focus-visible, .imi-louis select:focus-visible, .imi-louis input:focus-visible, .imi-louis textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.imi-louis .rolenote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 6px 6px 0;color:var(--ink);font-size:14px;padding:8px 12px;margin:0 0 16px}
+.imi-louis main{min-width:0;padding-bottom:40px}
+.imi-louis h2{font-size:22px;margin:0 0 4px;font-weight:600}
+.imi-louis h3{font-size:19px;margin:0 0 8px}
+.imi-louis .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.imi-louis .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px;min-width:0}
+.imi-louis .grid{display:grid;gap:16px}
+.imi-louis .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.imi-louis .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.imi-louis .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.imi-louis .grid > .card{margin:0}
+.imi-louis .tile .k{font-size:14px;color:var(--muted)}
+.imi-louis .tile{border-left:4px solid var(--line)}
+.imi-louis .tile .v{font:600 26px var(--mono);line-height:1.2;margin:4px 0}
+.imi-louis .tile.bad{border-left-color:var(--no)}
+.imi-louis .tile.amber{border-left-color:var(--warn)}
+.imi-louis .tile.good{border-left-color:var(--yes)}
+.imi-louis .tile .c{font-size:13px;color:var(--muted)}
+.imi-louis .tile.bad .v{color:var(--no)}
+.imi-louis .tile.amber .v{color:var(--warn)}
+.imi-louis .tile.good .v{color:var(--yes)}
+.imi-louis .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.imi-louis .toolbar label{font-size:15px;color:var(--muted)}
+.imi-louis select, .imi-louis input[type=text], .imi-louis input[type=date], .imi-louis textarea{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:16px;background:var(--card);color:var(--ink);max-width:100%}
+.imi-louis textarea{width:100%;min-height:80px}
+.imi-louis .btn{min-height:44px;border-radius:6px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-size:16px;font-weight:700;padding:0 16px;cursor:pointer}
+.imi-louis .btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.imi-louis .btn.small{min-height:34px;font-size:14px;padding:0 10px}
+.imi-louis .btn.small{color:var(--brand-ink)}
+.imi-louis .btn.ghost.small{color:var(--brand)}
+.imi-louis .btn:disabled{opacity:.45;cursor:not-allowed}
+.imi-louis .scroll{overflow-x:auto;max-width:100%}
+.imi-louis table{border-collapse:collapse;width:100%;font-size:15px}
+.imi-louis th, .imi-louis td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.imi-louis th{color:var(--muted);font:600 12px var(--font);text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--line);background:var(--card)}
+.imi-louis td.n, .imi-louis th.n{text-align:right;white-space:nowrap}
+.imi-louis tr.click{cursor:pointer}
+.imi-louis tr.click:hover td{background:var(--brand-soft)}
+.imi-louis tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.imi-louis .pill{display:inline-block;white-space:nowrap;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--chip);color:var(--ink)}
+.imi-louis .pill.red{background:var(--no-soft);color:var(--no)}
+.imi-louis .pill.amber{background:var(--warn-soft);color:var(--warn)}
+.imi-louis .pill.green{background:var(--yes-soft);color:var(--yes)}
+.imi-louis .pill.grey{background:var(--chip);color:var(--muted)}
+.imi-louis .pill.brand{background:var(--brand-soft);color:var(--brand)}
+.imi-louis .hc{display:inline-block;min-width:44px;text-align:right;padding:1px 6px;border-radius:6px;font:600 12px var(--mono)}
+.imi-louis .hc.g{background:var(--yes-soft);color:var(--yes)}
+.imi-louis .hc.l{background:var(--chip);color:var(--ink)}
+.imi-louis .hc.a{background:var(--warn-soft);color:var(--warn)}
+.imi-louis .hc.r{background:var(--no-soft);color:var(--no)}
+.imi-louis .hc.n{background:none;color:var(--muted)}
+.imi-louis .moved{display:none !important}
+.imi-louis .hbar{display:block;height:10px;background:var(--chip);border-radius:5px;overflow:hidden}
+.imi-louis .hbar>i{display:block;height:10px;background:var(--brand)}
+.imi-louis .hbar.r>i{background:var(--no)}
+.imi-louis .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.imi-louis .dot.red{background:var(--no)}
+.imi-louis .dot.amber{background:var(--warn)}
+.imi-louis .dot.green{background:var(--yes)}
+.imi-louis .dot.grey{background:var(--line)}
+.imi-louis .note{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--chip);color:var(--muted);margin:8px 0}
+.imi-louis .law{font-size:14px;padding:10px 12px;border-radius:0 6px 6px 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--muted);color:var(--ink);margin:8px 0 14px}
+.imi-louis .warnbox{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);margin:8px 0;font-weight:600}
+.imi-louis .alert{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--no-soft);color:var(--no);margin:8px 0;font-weight:600}
+.imi-louis .ok{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--yes-soft);color:var(--yes);margin:8px 0;font-weight:600}
+.imi-louis .small{font-size:13px;color:var(--muted)}
+.imi-louis .calc{font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.imi-louis .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.imi-louis .back{background:none;border:0;color:var(--brand);font-size:16px;font-weight:700;cursor:pointer;padding:0;margin:0 0 10px}
+.imi-louis .ev svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2}
+.imi-louis .ev span{display:inline-flex;align-items:center;margin-right:10px;font-size:14px;color:var(--brand)}
+.imi-louis .tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.imi-louis .tabs2 button{min-height:42px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-size:15px;cursor:pointer}
+.imi-louis .tabs2 button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:700}
+.imi-louis .hist{border-left:3px solid var(--line);margin:0;padding:0 0 0 14px;list-style:none}
+.imi-louis .hist li{margin:0 0 10px;font-size:15px}
+.imi-louis .hist li b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.imi-louis .form label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.imi-louis .form input[type=text], .imi-louis .form select{width:100%}
+.imi-louis .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(560px,calc(100vw - 32px));z-index:50;display:none;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.imi-louis .toast.show{display:block}
+.imi-louis .chart svg{width:100%;height:auto;display:block}
+.imi-louis .chart text{fill:var(--muted);font-size:11px}
+.imi-louis .morning{max-width:430px;border:2px solid var(--brand);border-radius:18px;padding:18px;background:var(--card)}
+.imi-louis .morning h3{font-size:18px}
+.imi-louis .morning ul{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.imi-louis .band-on td{background:var(--brand-soft);font-weight:700}
+.imi-louis .locked-page{max-width:640px}
+.imi-louis .spblock{border-top:2px solid var(--line);margin-top:16px;padding-top:10px}
+.imi-louis .spblock h4{font-size:18px;margin:0 0 6px;color:var(--brand)}
+.imi-louis .lbl2{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.imi-louis tr.firstsp td{border-top:2px solid var(--line)}
+.imi-louis table.compact{font-size:14px}
+.imi-louis table.compact th, .imi-louis table.compact td{padding:7px 7px}
+.imi-louis table.compact th{font-size:11px}
+.imi-louis details summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:15px}
+@media (max-width:1100px){.imi-louis .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.imi-louis .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.imi-louis .g2{grid-template-columns:minmax(0,1fr)}
+ }
+@media (max-width:980px){.imi-louis main{padding-bottom:24px}
+.imi-louis nav.tabs{position:static}
+.imi-louis nav.tabs button{padding:10px 12px}
+ }
+@media (max-width:640px){.imi-louis .g4, .imi-louis .g3, .imi-louis .g2{grid-template-columns:minmax(0,1fr)}
+ }
+@media (max-width:640px){.imi-louis .banner{white-space:normal}
+ }
+@media (max-width:640px){.imi-louis .topright, .imi-louis .rolebox{min-width:0;max-width:100%;width:100%}
+.imi-louis .rolebox select{width:100%;max-width:100%;text-overflow:ellipsis}
+ }
+.imi-louis .histpanel{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.imi-louis .histpanel h4{margin:0 0 8px;font-size:14px}
+.imi-louis .printform{border:2px solid var(--ink);border-radius:6px;padding:16px;margin-top:12px;background:#fff;color:#111}
+.imi-louis .printform h3, .imi-louis .printform h4{color:#111}
+.imi-louis .printform table{width:100%;border-collapse:collapse;margin:6px 0}
+.imi-louis .printform td, .imi-louis .printform th{border:1px solid #888;padding:4px 6px;font-size:13px;text-align:left;color:#111;background:#fff}
+.imi-louis .sigline{display:inline-block;min-width:200px;border-bottom:1px solid #333;margin:0 24px 6px 0;padding-top:20px;font-size:13px}
+@media print{body *{visibility:hidden}
+.imi-louis .printform, .imi-louis .printform *{visibility:visible}
+.imi-louis .printform{position:absolute;left:0;top:0;width:100%;border:0}
+.imi-louis .noprint{display:none!important}}
+.imi-louis{min-height:100vh}
+
+/* the page around the office website takes its colour too (no white edge) */
+body:has(.imi-louis){margin:0;background:#f3f4f1}
+@media (prefers-color-scheme: dark){body:has(.imi-louis){background:#141a17}}
+
+/* ---------- the sign-in, as the IMI Inspector app's sign-in screen (30 Nov 2026; imi-flutter sign_in_screen.dart and theme/tokens.dart:
+   green #0F5C4A, buttons 50 px, card radius 20, tile radius 18, the meat photo under the green veil, Roboto as the phone's own font) ---------- */
+.imi-louis .si-page{position:fixed;inset:0;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:max(48px,9vh) 20px 40px;
+  background:#0a2e25 url('/office/bg_meat.webp') center/cover no-repeat;font-family:Roboto,'Segoe UI',system-ui,-apple-system,sans-serif;color:#1d2420}
+.imi-louis .si-veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,74,59,.76) 0%,rgba(15,92,74,.55) 50%,rgba(6,46,37,.90) 100%);pointer-events:none}
+@media (prefers-color-scheme: dark){.imi-louis .si-veil{background:linear-gradient(180deg,rgba(6,26,21,.94) 0%,rgba(10,46,37,.85) 50%,rgba(4,15,12,.96) 100%)}}
+.imi-louis .si-col{position:relative;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
+.imi-louis .si-tile{width:64px;height:64px;border-radius:18px;background:#fff;color:#0F5C4A;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:900;letter-spacing:.5px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.imi-louis .si-title{color:#fff;font-size:28px;font-weight:800;margin:18px 0 6px;letter-spacing:-.01em;text-align:center}
+.imi-louis .si-sub{color:rgba(255,255,255,.88);font-size:15px;margin:0 0 26px;text-align:center;line-height:1.35}
+.imi-louis .si-card{width:100%;background:#fff;border-radius:20px;padding:24px 22px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.imi-louis .si-card h2{font-size:24px;font-weight:800;text-align:center;margin:0 0 6px;color:#1d2420}
+.imi-louis .si-lead{text-align:center;color:#5b6660;font-size:15px;margin:0 0 20px;line-height:1.4}
+.imi-louis .si-field{position:relative;display:block;margin:0 0 14px}
+.imi-louis .si-field input{width:100%;height:54px;border:2px solid #d6dad4;border-radius:12px;padding:20px 16px 6px;font:16px Roboto,'Segoe UI',system-ui,sans-serif;
+  color:#1d2420;background:#fff;outline:none}
+.imi-louis .si-field.si-pw input{padding-right:52px}
+.imi-louis .si-field input:focus{border-color:#0F5C4A}
+.imi-louis .si-field span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#5b6660;font-size:16px;pointer-events:none;transition:all .12s}
+.imi-louis .si-field input:focus + span,.imi-louis .si-field input:not(:placeholder-shown) + span{top:14px;font-size:12px;color:#0F5C4A}
+.imi-louis .si-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#5b6660;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border-radius:8px}
+.imi-louis .si-go{width:100%;height:50px;border:0;border-radius:12px;background:#0F5C4A;color:#fff;font:700 17px Roboto,'Segoe UI',system-ui,sans-serif;
+  cursor:pointer;margin-top:6px}
+.imi-louis .si-go:disabled{opacity:.7;cursor:default}
+.imi-louis .si-go:focus-visible,.imi-louis .si-eye:focus-visible{outline:3px solid #0F5C4A;outline-offset:2px}
+.imi-louis .si-foot{text-align:center;color:#5b6660;font-size:14px;margin:14px 0 4px;line-height:1.4}
+.imi-louis .si-alert-back{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.imi-louis .si-alert{background:#fff;border-radius:12px;max-width:400px;width:100%;padding:22px 22px 10px;box-shadow:0 12px 32px rgba(0,0,0,.35);
+  font-family:Roboto,'Segoe UI',system-ui,sans-serif}
+.imi-louis .si-alert h3{margin:0 0 10px;font-size:20px;font-weight:900;color:#1d2420}
+.imi-louis .si-alert p{margin:0;color:#3c3c3c;line-height:1.4;white-space:pre-line}
+.imi-louis .si-alert-acts{display:flex;justify-content:flex-end;margin-top:14px}
+.imi-louis .si-alert-acts button{border:0;background:none;color:#0F5C4A;font:600 15px Roboto,'Segoe UI',system-ui,sans-serif;min-height:44px;padding:0 14px;cursor:pointer;border-radius:8px}
+/* the browser's autofill (a saved login): keep the white box and the dark 16 px text, and lift the label as for typed text */
+.imi-louis .si-field input:-webkit-autofill,.imi-louis .si-field input:-webkit-autofill:hover,.imi-louis .si-field input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px #fff inset;box-shadow:0 0 0 1000px #fff inset;-webkit-text-fill-color:#1d2420;caret-color:#1d2420;
+  font:16px Roboto,'Segoe UI',system-ui,sans-serif;transition:background-color 99999s ease-out 0s}
+.imi-louis .si-field input:autofill{background:#fff;color:#1d2420}
+.imi-louis .si-field input:-webkit-autofill + span,.imi-louis .si-field input:autofill + span{top:14px;font-size:12px;color:#0F5C4A}
+.imi-louis .si-field input::-ms-reveal,.imi-louis .si-field input::-ms-clear{display:none}
+
+/* =====================================================================================================================================
+   POLISH LAYER (Ethan, 30 Nov 2026: "improve the look ... but same layout and navigation"). Same order, same tabs, same "More" menu,
+   same words: only the finish. Kept last so it refines the design's rules above; the tab builders' markup (card, kpi, tbl, pill ...)
+   is unchanged.
+   ===================================================================================================================================== */
+.imi-louis{--shadow-1:0 1px 2px rgba(16,30,22,.06),0 1px 3px rgba(16,30,22,.05);--shadow-2:0 4px 14px rgba(16,30,22,.10);--radius:12px;
+  padding:0 0 48px;-webkit-font-smoothing:antialiased}
+.imi-louis .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.imi-louis .wrap{padding:0 max(20px,env(safe-area-inset-left,0px))}
+
+/* top bar: white, full width, the IMI tile as on the sign-in */
+.imi-louis .topband{background:var(--card);border-bottom:1px solid var(--line)}
+.imi-louis header.top{padding:14px 0;gap:10px 20px}
+.imi-louis header.top .brand{display:flex;align-items:center;gap:14px;min-width:0}   /* scoped: the design has its own "pill brand" */
+.imi-louis .brand-tile{flex:none;width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:flex;align-items:center;
+  justify-content:center;font:800 15px var(--font);letter-spacing:.5px;box-shadow:var(--shadow-1)}
+.imi-louis header.top h1{font-size:20px;line-height:1.2}
+.imi-louis header.top h1 small{font-size:11px;margin-bottom:3px}
+.imi-louis .banner{border-radius:99px;padding:4px 10px;font-size:11.5px}
+.imi-louis .rolebox{gap:10px;flex-wrap:nowrap}
+.imi-louis .avatar{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;
+  justify-content:center;font:700 14px var(--font)}
+.imi-louis .who-block{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.imi-louis .who-block b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.imi-louis .who-block small{font-size:12.5px;color:var(--muted)}
+.imi-louis .topbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font:600 14px var(--font);text-decoration:none;cursor:pointer;white-space:nowrap}
+.imi-louis .topbtn:hover{border-color:var(--brand);color:var(--brand)}
+.imi-louis a.topbtn{border-color:var(--brand);color:var(--brand)}
+.imi-louis a.topbtn:hover{background:var(--brand-soft)}
+
+/* the tabs: one row that stays at the top; sideways scroll when the screen is narrow (never wrapping over the page) */
+.imi-louis .navband{position:sticky;top:0;z-index:6;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(16,30,22,.04)}
+.imi-louis nav.tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0;border-bottom:0;position:static;background:none;gap:0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.imi-louis nav.tabs::-webkit-scrollbar{display:none}
+.imi-louis nav.tabs button{font-size:14.5px;padding:13px 13px 12px;min-height:48px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  border-bottom-width:3px;margin-bottom:0}
+.imi-louis nav.tabs button:hover{background:var(--bg)}
+.imi-louis nav.tabs button[aria-selected="true"]{background:none}
+.imi-louis nav.tabs .cnt,.imi-louis .moremenu .cnt{font:600 11px var(--mono);background:var(--chip);color:var(--muted);border-radius:99px;padding:2px 7px;line-height:1.3}
+.imi-louis nav.tabs button[aria-selected="true"] .cnt{background:var(--brand-soft);color:var(--brand)}
+.imi-louis nav.tabs .cnt.cnt-alert{background:var(--no-soft);color:var(--no)}
+.imi-louis .moremenu{margin:12px 0 0;padding:8px;border-radius:var(--radius);box-shadow:var(--shadow-2);border-color:var(--line)}
+.imi-louis .moremenu button{border-radius:10px;background:var(--card)}
+.imi-louis .moremenu button:hover{border-color:var(--brand)}
+.imi-louis .moremenu button[aria-selected="true"]{background:var(--brand-soft)}
+
+/* the role note: a quiet information bar */
+.imi-louis .rolenote{margin:16px 0 18px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0;
+  background:var(--card);padding:10px 14px 10px 40px;position:relative;color:var(--muted);font-size:13.5px;box-shadow:var(--shadow-1)}
+.imi-louis .rolenote::before{content:"i";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;
+  background:var(--brand);color:#fff;font:700 12px/18px var(--font);text-align:center}
+
+/* page titles, cards, tiles, tables, buttons: softer and more finished */
+.imi-louis main > h2,.imi-louis main > div > h2:first-child{font-size:24px;letter-spacing:-.01em}
+.imi-louis .card{border-radius:var(--radius);border-color:var(--line);box-shadow:var(--shadow-1);padding:18px 18px 16px}
+.imi-louis .card h3{font-size:17px;letter-spacing:-.005em}
+.imi-louis .kpi{border-radius:var(--radius);box-shadow:var(--shadow-1)}
+.imi-louis table{font-size:14.5px}
+.imi-louis th{font-size:11.5px;padding:10px;background:var(--bg)}
+.imi-louis td{padding:10px}
+.imi-louis tbody tr:hover td{background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+.imi-louis .btn{border-radius:10px;font-size:15px;font-weight:600;box-shadow:var(--shadow-1)}
+.imi-louis .btn:hover:not(:disabled){filter:brightness(1.06)}
+.imi-louis select,.imi-louis input[type=date],.imi-louis input[type=text],.imi-louis input[type=search],.imi-louis input[type=number],.imi-louis textarea{border-radius:10px}
+.imi-louis details > summary{cursor:pointer}
+
+/* phone and narrow screens: a compact top bar, the tabs scroll sideways */
+@media (max-width: 760px){
+  .imi-louis header.top{padding:10px 0;align-items:flex-start}
+  .imi-louis .brand-tile{width:36px;height:36px;font-size:13px;border-radius:10px}
+  .imi-louis header.top h1{font-size:16.5px}
+  .imi-louis .topright{width:100%;justify-content:space-between;gap:8px}
+  .imi-louis .banner{white-space:normal;font-size:11px}
+  .imi-louis .rolebox{width:100%;flex-wrap:wrap}
+  .imi-louis .who-block{flex:1 1 auto}
+  .imi-louis .who-block b{max-width:100%}
+  .imi-louis .topbtn{min-height:36px;padding:0 10px;font-size:13px}
+  .imi-louis nav.tabs button{padding:12px 11px 11px;font-size:14px}
+  .imi-louis .rolenote{font-size:13px}
+  .imi-louis .card{padding:14px}
+}
+/* the site's root layout sets a 2rem margin inline on <body>: the office page runs edge to edge */
+body:has(.imi-louis){margin:0 !important;padding:0 !important}
+/* all tabs on one row on a desktop; on narrower screens the row scrolls, with a fade at the edge to show there is more */
+.imi-louis nav.tabs button{padding-left:11px;padding-right:11px;font-size:14px}
+.imi-louis nav.tabs button{padding-left:9px;padding-right:9px;gap:5px}
+.imi-louis nav.tabs.scrolls{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+
+/* =====================================================================================================================================
+   SIDE NAVIGATION SHELL (Ethan, 30 Nov 2026: "add a proper navigation"): every section of Louis's design in its order, his "More"
+   sections as their own group; a top bar with the section's name, the look switch (automatic / light / dark), who is signed in and
+   Sign out. Tablet and phone: the side navigation opens from the menu button. Light and dark both use the design's own colour tokens.
+   ===================================================================================================================================== */
+.imi-louis.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;padding:0}
+.imi-louis .brand-tile{color:var(--brand-ink)}
+.imi-louis .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30}
+.imi-louis .side-brand{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);min-height:68px}
+.imi-louis .side-brand-t{display:flex;flex-direction:column;line-height:1.2}
+.imi-louis .side-brand-t b{font-size:16px;font-weight:700}
+.imi-louis .side-brand-t small{font-size:12px;color:var(--muted)}
+.imi-louis .side nav{padding:12px 10px 16px;flex:1}
+.imi-louis .side-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.imi-louis .side-list[hidden]{display:none}
+.imi-louis .side-item{width:100%;display:flex;align-items:center;gap:12px;min-height:42px;padding:8px 12px;border:0;border-radius:10px;background:none;
+  color:var(--ink);font:500 14.5px/1.25 var(--font);text-align:left;cursor:pointer}
+.imi-louis .side-item svg{flex:none;color:var(--muted)}
+.imi-louis .side-item:hover{background:var(--bg)}
+.imi-louis .side-item.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.imi-louis .side-item.on svg{color:var(--brand)}
+.imi-louis .side-item.locked{opacity:.55}
+.imi-louis .side-label{flex:1;min-width:0}
+.imi-louis .side-item .cnt{font:600 11px var(--mono);background:var(--chip);color:var(--muted);border-radius:99px;padding:2px 8px;line-height:1.3}
+.imi-louis .side-item.on .cnt{background:var(--card);color:var(--brand)}
+.imi-louis .side-item .cnt.cnt-alert{background:var(--no-soft);color:var(--no)}
+.imi-louis .side-group{display:flex;align-items:center;justify-content:space-between;width:100%;margin:14px 0 4px;padding:8px 12px;border:0;background:none;
+  color:var(--muted);font:600 11.5px var(--font);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border-radius:8px}
+.imi-louis .side-group:hover{color:var(--ink);background:var(--bg)}
+.imi-louis .side-group.has-on{color:var(--brand)}
+.imi-louis .chev{display:inline-flex;transition:transform .15s}
+.imi-louis .chev.open{transform:rotate(90deg)}
+.imi-louis .side-foot{padding:12px 14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.imi-louis .side-who{display:none;align-items:center;gap:10px;line-height:1.25}
+.imi-louis .side-who b{display:block;font-size:14px}
+.imi-louis .side-who small{display:block;font-size:12px;color:var(--muted)}
+.imi-louis .side-dl{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--brand);
+  color:var(--brand);text-decoration:none;font:600 14px var(--font)}
+.imi-louis .side-dl:hover{background:var(--brand-soft)}
+.imi-louis .side-dev{display:none;margin:0;font:500 11px/1.4 var(--mono);color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:6px 8px}
+.imi-louis .side-close{display:none;margin-left:auto}
+.imi-louis .shell-body{min-width:0;display:flex;flex-direction:column}
+.imi-louis .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 24px;min-height:68px;
+  background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.imi-louis .menu-btn{display:none}
+.imi-louis .menu-btn,.imi-louis .icon-btn,.imi-louis .side-close{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.imi-louis .icon-btn{display:inline-flex}
+.imi-louis .icon-btn:hover,.imi-louis .menu-btn:hover,.imi-louis .side-close:hover{border-color:var(--brand);color:var(--brand)}
+.imi-louis .topbar-title{min-width:0;flex:1}
+.imi-louis .topbar-title small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.imi-louis .topbar-title h1{margin:2px 0 0;font-size:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imi-louis .topbar-right{display:flex;align-items:center;gap:10px}
+.imi-louis .content{max-width:1400px;width:100%;margin:0 auto;padding-bottom:40px}
+.imi-louis .content .rolenote{margin-top:18px}
+.imi-louis .note-ok{border-left-color:var(--yes);color:var(--ink)}
+.imi-louis .note-ok::before{background:var(--yes);content:"\2713"}
+.imi-louis .boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.imi-louis .boot .brand-tile{width:52px;height:52px;border-radius:14px;font-size:16px}
+@media (max-width: 1300px){ .imi-louis .topbar .banner{display:none} .imi-louis .side-dev{display:block} }
+@media (max-width: 1060px){
+  .imi-louis.shell{grid-template-columns:minmax(0,1fr)}
+  .imi-louis .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:min(300px,86vw);transform:translateX(-102%);transition:transform .2s ease;box-shadow:var(--shadow-2)}
+  .imi-louis .side.open{transform:none}
+  .imi-louis .side-close{display:inline-flex}
+  .imi-louis .side-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+  .imi-louis .menu-btn{display:inline-flex}
+  .imi-louis .topbar{padding:8px 14px;gap:10px;min-height:60px}
+  .imi-louis .topbar .who-block,.imi-louis .topbar .avatar{display:none}
+  .imi-louis .side-who{display:flex}
+}
+@media (max-width: 560px){
+  .imi-louis .topbar-title small{display:none}
+  .imi-louis .topbar-title h1{font-size:17px}
+  .imi-louis .topbar .topbtn{padding:0 10px;min-height:38px}
+}
+
+/* the sign-in in dark mode (the app's dark veil; the card and boxes in the design's dark colours) */
+@media (prefers-color-scheme: dark){
+  .imi-louis:not([data-theme="light"]) .si-card,.imi-louis:not([data-theme="light"]) .si-alert{background:#1d2521;color:#e8ece9}
+  .imi-louis:not([data-theme="light"]) .si-card h2,.imi-louis:not([data-theme="light"]) .si-alert h3{color:#e8ece9}
+  .imi-louis:not([data-theme="light"]) .si-lead,.imi-louis:not([data-theme="light"]) .si-foot,.imi-louis:not([data-theme="light"]) .si-field span,
+  .imi-louis:not([data-theme="light"]) .si-eye,.imi-louis:not([data-theme="light"]) .si-alert p{color:#9aa6a0}
+  .imi-louis:not([data-theme="light"]) .si-field input{background:#141a17;border-color:#34403a;color:#e8ece9}
+  .imi-louis:not([data-theme="light"]) .si-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #141a17 inset;box-shadow:0 0 0 1000px #141a17 inset;-webkit-text-fill-color:#e8ece9}
+  .imi-louis:not([data-theme="light"]) .si-field input:focus,.imi-louis:not([data-theme="light"]) .si-field input:focus + span,
+  .imi-louis:not([data-theme="light"]) .si-field input:not(:placeholder-shown) + span{border-color:#6fcf97;color:#6fcf97}
+  .imi-louis:not([data-theme="light"]) .si-go{background:#6fcf97;color:#0b1a11}
+  .imi-louis:not([data-theme="light"]) .si-alert-acts button{color:#6fcf97}
+}
+.imi-louis[data-theme="dark"] .si-card,.imi-louis[data-theme="dark"] .si-alert{background:#1d2521;color:#e8ece9}
+.imi-louis[data-theme="dark"] .si-card h2,.imi-louis[data-theme="dark"] .si-alert h3{color:#e8ece9}
+.imi-louis[data-theme="dark"] .si-lead,.imi-louis[data-theme="dark"] .si-foot,.imi-louis[data-theme="dark"] .si-field span,.imi-louis[data-theme="dark"] .si-eye,
+.imi-louis[data-theme="dark"] .si-alert p{color:#9aa6a0}
+.imi-louis[data-theme="dark"] .si-field input{background:#141a17;border-color:#34403a;color:#e8ece9}
+.imi-louis[data-theme="dark"] .si-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #141a17 inset;box-shadow:0 0 0 1000px #141a17 inset;-webkit-text-fill-color:#e8ece9}
+.imi-louis[data-theme="dark"] .si-field input:focus,.imi-louis[data-theme="dark"] .si-field input:focus + span,
+.imi-louis[data-theme="dark"] .si-field input:not(:placeholder-shown) + span{border-color:#6fcf97;color:#6fcf97}
+.imi-louis[data-theme="dark"] .si-go{background:#6fcf97;color:#0b1a11}
+.imi-louis[data-theme="dark"] .si-alert-acts button{color:#6fcf97}
+.imi-louis[data-theme="dark"] .si-veil{background:linear-gradient(180deg,rgba(6,26,21,.94) 0%,rgba(10,46,37,.85) 50%,rgba(4,15,12,.96) 100%)}
+/* the page behind a chosen look */
+body:has(.imi-louis[data-theme="dark"]){background:#141a17}
+body:has(.imi-louis[data-theme="light"]){background:#f3f4f1}
+/* the top bar: on a desktop the name of the system (each section shows its own heading); on a phone, with the side navigation closed, the open section */
+.imi-louis .topbar-title small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imi-louis .topbar-title .t-narrow{display:none}
+@media (max-width: 1060px){ .imi-louis .topbar-title .t-wide{display:none} .imi-louis .topbar-title .t-narrow{display:inline} }
+/* the colour mode switch beside the app download: Device (the default) / Light / Dark */
+.imi-louis .theme-seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.imi-louis .theme-seg button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 6px;border:0;background:none;color:var(--muted);font:600 12.5px var(--font);cursor:pointer}
+.imi-louis .theme-seg button + button{border-left:1px solid var(--line)}
+.imi-louis .theme-seg button:hover{color:var(--ink)}
+.imi-louis .theme-seg button.on{background:var(--card);color:var(--brand);box-shadow:inset 0 -2px 0 var(--brand)}
+
+/* SIDEBAR FIX (Ethan, 30 Nov 2026: "the sidebar I can scroll so far down which isn't right"). The design's body rule (overflow-x:hidden,
+   ported onto .imi-louis) made the wrapper a scroll box, which broke the sticky sidebar (it stopped part-way down the window and
+   scrolled inside itself). Now: the sidebar is FIXED to the full window height on a desktop; only its list scrolls when it is taller
+   than the window, the app download and the colour mode stay at its foot; the page content scrolls beside it. */
+.imi-louis.shell{display:block;overflow:visible;overflow-x:clip;min-height:100vh}
+.imi-louis .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:260px;overflow:hidden}
+.imi-louis .side nav{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.imi-louis .side-brand,.imi-louis .side-foot{flex:none}
+.imi-louis .shell-body{margin-left:260px;min-height:100vh}
+@media (max-width: 1060px){
+  .imi-louis .shell-body{margin-left:0}
+  .imi-louis .side{width:min(300px,86vw)}
+}
+/* a short window (a laptop at 125 % zoom): the foot gets compact so the list keeps room */
+@media (max-height: 760px) and (min-width: 1061px){
+  .imi-louis .side-brand{min-height:56px;padding:10px 16px}
+  .imi-louis .side-item{min-height:36px;padding:6px 12px}
+  .imi-louis .side-group{margin:8px 0 2px}
+  .imi-louis .side-foot{padding:8px 12px 10px;gap:8px}
+  .imi-louis .side-dev{display:none}
+}
+
+/* the side navigation folds to its icons on a desktop (Ethan, 30 Nov 2026: "expandable and collapsible sidebar"); the choice is kept */
+.imi-louis .side-toggle{display:inline-flex;margin-left:auto;width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--muted);align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.imi-louis .side-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.imi-louis .side-toggle svg{transition:transform .15s}
+.imi-louis .side,.imi-louis .shell-body{transition:width .18s ease,margin-left .18s ease}
+@media (min-width: 1061px){
+  .imi-louis.side-collapsed .side{width:76px}
+  .imi-louis.side-collapsed .shell-body{margin-left:76px}
+  .imi-louis.side-collapsed .side-brand{flex-direction:column;gap:8px;padding:12px 8px;min-height:auto}
+  .imi-louis.side-collapsed .side-brand-t,.imi-louis.side-collapsed .side-label,.imi-louis.side-collapsed .side-dev,.imi-louis.side-collapsed .side-who{display:none}
+  .imi-louis.side-collapsed .side-toggle{margin:0}
+  .imi-louis.side-collapsed .side-toggle svg{transform:rotate(180deg)}
+  .imi-louis.side-collapsed .side nav{padding:10px 8px}
+  .imi-louis.side-collapsed .side-item{justify-content:center;padding:10px 0;position:relative}
+  .imi-louis.side-collapsed .side-item .cnt{position:absolute;top:3px;right:6px;padding:0 5px;font-size:10px;min-width:16px;text-align:center}
+  .imi-louis.side-collapsed .side-group{justify-content:center;padding:8px 0;margin:10px 0 4px}
+  .imi-louis.side-collapsed .side-group::before{content:"\22EF";font-size:16px;letter-spacing:0}
+  .imi-louis.side-collapsed .side-group .chev{display:none}
+  .imi-louis.side-collapsed .side-foot{padding:10px 8px;align-items:center}
+  .imi-louis.side-collapsed .side-dl{width:48px;padding:0}
+  .imi-louis.side-collapsed .theme-seg{flex-direction:column;width:48px}
+  .imi-louis.side-collapsed .theme-seg span{display:none}
+  .imi-louis.side-collapsed .theme-seg button + button{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width: 1060px){ .imi-louis .side-toggle{display:none} }
+
+/* =====================================================================================================================================
+   ROUND 3 (Ethan, 30 Nov 2026): dark mode truly dark (neutral greys, green only as the accent), proper drop-downs, the sections use the
+   full width, a small "who is signed in" chip in the corner, Sign out in the side navigation, a smaller fold button, and the independent
+   frame check's findings (keyboard, contrast, phone held sideways, the slide-in, focus rings, long names).
+   ===================================================================================================================================== */
+@media (prefers-color-scheme: dark){ .imi-louis:not([data-theme="light"]){
+  --bg:#111315; --card:#1a1c1f; --ink:#e8eaec; --muted:#a2a8ad; --line:#2f3337; --chip:#25282c;
+  --brand:#5cc98a; --brand-ink:#0b1a11; --brand-soft:#1d2a23; --yes:#5cc98a; --yes-soft:#1b2a22;
+  --warn:#e6ac55; --warn-soft:#332818; --no:#f28b82; --no-soft:#3a1e1e; color-scheme:dark; } }
+.imi-louis[data-theme="dark"]{
+  --bg:#111315; --card:#1a1c1f; --ink:#e8eaec; --muted:#a2a8ad; --line:#2f3337; --chip:#25282c;
+  --brand:#5cc98a; --brand-ink:#0b1a11; --brand-soft:#1d2a23; --yes:#5cc98a; --yes-soft:#1b2a22;
+  --warn:#e6ac55; --warn-soft:#332818; --no:#f28b82; --no-soft:#3a1e1e; color-scheme:dark; }
+@media (prefers-color-scheme: dark){ body:has(.imi-louis:not([data-theme="light"])){background:#111315} }
+body:has(.imi-louis[data-theme="dark"]){background:#111315}
+/* the sign-in card in dark mode: neutral too */
+@media (prefers-color-scheme: dark){
+  .imi-louis:not([data-theme="light"]) .si-card,.imi-louis:not([data-theme="light"]) .si-alert{background:#1a1c1f}
+  .imi-louis:not([data-theme="light"]) .si-field input{background:#111315;border-color:#2f3337}
+  .imi-louis:not([data-theme="light"]) .si-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #111315 inset;box-shadow:0 0 0 1000px #111315 inset}
+}
+.imi-louis[data-theme="dark"] .si-card,.imi-louis[data-theme="dark"] .si-alert{background:#1a1c1f}
+.imi-louis[data-theme="dark"] .si-field input{background:#111315;border-color:#2f3337}
+.imi-louis[data-theme="dark"] .si-field input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #111315 inset;box-shadow:0 0 0 1000px #111315 inset}
+
+/* the sections use the full width of the screen */
+.imi-louis .wrap.content{max-width:none;margin:0;padding-left:24px;padding-right:24px}
+@media (max-width: 560px){ .imi-louis .wrap.content{padding-left:14px;padding-right:14px} }
+
+/* drop-down boxes (select): one clean look in light and dark, with the brand chevron; the open list follows the colour mode */
+.imi-louis select{-webkit-appearance:none;-moz-appearance:none;appearance:none;min-height:42px;padding:0 38px 0 12px;border:1.5px solid var(--line);border-radius:10px;
+  background-color:var(--card);color:var(--ink);font:500 15px var(--font);cursor:pointer;max-width:100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b6660' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:16px 16px;transition:border-color .12s,box-shadow .12s}
+.imi-louis select:hover{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.imi-louis select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.imi-louis select:disabled{opacity:.55;cursor:not-allowed}
+.imi-louis select option{background:var(--card);color:var(--ink)}
+@media (prefers-color-scheme: dark){ .imi-louis:not([data-theme="light"]) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a2a8ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")} }
+.imi-louis[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a2a8ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+/* text, date and search boxes match the drop-downs */
+.imi-louis input[type=text],.imi-louis input[type=search],.imi-louis input[type=date],.imi-louis input[type=number],.imi-louis input[type=email],.imi-louis textarea{
+  border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 15px var(--font)}
+.imi-louis input[type=text],.imi-louis input[type=search],.imi-louis input[type=date],.imi-louis input[type=number],.imi-louis input[type=email]{min-height:42px;padding:0 12px}
+.imi-louis input:focus,.imi-louis textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.imi-louis input[type=date]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}
+@media (prefers-color-scheme: dark){ .imi-louis:not([data-theme="light"]) input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)} }
+.imi-louis[data-theme="dark"] input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
+
+/* who is signed in: a small chip in the corner of the top bar */
+.imi-louis .who-chip{display:inline-flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:99px;background:var(--card);max-width:260px}
+.imi-louis .who-chip .avatar{width:28px;height:28px;font-size:11.5px}
+.imi-louis .who-chip .who-block b{font-size:12.5px;max-width:200px}
+.imi-louis .who-chip .who-block small{font-size:11px}
+@media (max-width: 1060px){ .imi-louis .who-chip{display:none} }
+
+/* Sign out in the side navigation */
+.imi-louis .side-signout{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.imi-louis .side-signout:hover{border-color:var(--no);color:var(--no)}
+@media (min-width: 1061px){ .imi-louis.side-collapsed .side-signout{width:48px;padding:0} }
+
+/* the fold button: smaller */
+.imi-louis .side-toggle{width:28px;height:28px;border-radius:8px;border-width:1px}
+
+/* contrast and the locked sections (independent check, finding 2) */
+.imi-louis .side-item.locked{opacity:1;color:var(--muted)}
+.imi-louis .side-item.locked svg{opacity:.7}
+.imi-louis .side-item.locked .cnt{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:600}
+@media (min-width: 1061px){ .imi-louis.side-collapsed .side-item.locked .cnt{display:none} }
+.imi-louis .banner{color:#7a4a00}
+@media (prefers-color-scheme: dark){ .imi-louis:not([data-theme="light"]) .banner{color:var(--warn)} }
+.imi-louis[data-theme="dark"] .banner{color:var(--warn)}
+
+/* focus rings everywhere in the frame (finding 4), and the skip link (finding 8) */
+.imi-louis .side a:focus-visible,.imi-louis .side button:focus-visible,.imi-louis .topbar button:focus-visible,.imi-louis .topbar a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.imi-louis .skip-link{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font:600 14px var(--font);text-decoration:none}
+.imi-louis .skip-link:focus{top:12px}
+.imi-louis main:focus{outline:none}
+
+/* the slide-in menu slides again (finding 7), keeps its own scroll, and long names wrap at 320 px (finding 8) */
+.imi-louis .side{transition:width .18s ease,transform .2s ease}
+.imi-louis .side-label{white-space:normal;overflow-wrap:anywhere}
+
+/* a phone held sideways or a very short window (finding 3): the menu's foot and items get compact so the list keeps room */
+@media (max-height: 520px){
+  .imi-louis .side-brand{min-height:48px;padding:6px 12px}
+  .imi-louis .side nav{padding:6px 8px}
+  .imi-louis .side-item{min-height:34px;padding:5px 10px}
+  .imi-louis .side-group{margin:6px 0 2px;padding:5px 10px}
+  .imi-louis .side-foot{padding:6px 10px;gap:6px;flex-direction:row;flex-wrap:wrap}
+  .imi-louis .side-who,.imi-louis .side-dev{display:none}
+  .imi-louis .side-dl,.imi-louis .side-signout{min-height:34px;flex:1 1 40%}
+  .imi-louis .theme-seg{flex:1 1 100%}
+  .imi-louis .theme-seg button{min-height:30px}
+}
+.imi-louis .side-group{text-align:left}
+.imi-louis .side-group .side-label{flex:1 1 auto}
+
+/* =====================================================================================================================================
+   ROUND 4 (Ethan, 30 Nov 2026): nicer blocks everywhere, the meat photo behind the side navigation's name block (no IMI tile there).
+   ===================================================================================================================================== */
+/* the side navigation's name block: the photo under the app's green veil, the words in white */
+.imi-louis .side-brand{position:relative;min-height:104px;align-items:flex-end;padding:14px 16px 12px;border-bottom:0;color:#fff;
+  background:#0a2e25 url('/office/bg_meat.webp') center 40%/cover no-repeat;overflow:hidden}
+.imi-louis .side-brand::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,74,59,.45) 0%,rgba(8,52,42,.78) 55%,rgba(6,40,32,.94) 100%);pointer-events:none}
+.imi-louis .side-brand > *{position:relative;z-index:1}
+.imi-louis .side-brand-t b{color:#fff;font-size:18px;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.imi-louis .side-brand-t small{color:rgba(255,255,255,.85);font-size:12.5px}
+.imi-louis .side-brand .side-toggle,.imi-louis .side-brand .side-close{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.imi-louis .side-brand .side-toggle:hover,.imi-louis .side-brand .side-close:hover{background:rgba(255,255,255,.26);color:#fff;border-color:#fff}
+@media (prefers-color-scheme: dark){ .imi-louis:not([data-theme="light"]) .side-brand::before{background:linear-gradient(180deg,rgba(6,20,16,.55) 0%,rgba(10,16,14,.85) 60%,rgba(12,14,15,.97) 100%)} }
+.imi-louis[data-theme="dark"] .side-brand::before{background:linear-gradient(180deg,rgba(6,20,16,.55) 0%,rgba(10,16,14,.85) 60%,rgba(12,14,15,.97) 100%)}
+@media (min-width: 1061px){
+  .imi-louis.side-collapsed .side-brand{min-height:64px;padding:10px 8px;justify-content:center;align-items:center}
+  .imi-louis.side-collapsed .side-brand .side-toggle{position:relative;top:auto;right:auto}
+}
+@media (max-height: 520px){ .imi-louis .side-brand{min-height:56px} }
+
+/* cards: rounded, a soft shadow, a little more room; a card that is a whole table keeps its corners */
+.imi-louis .card{border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,20,.05),0 2px 6px rgba(16,24,20,.04)}
+.imi-louis .card.scroll,.imi-louis .card[style*="padding: 0"]{overflow:auto}
+.imi-louis .card h3{font-size:16.5px;font-weight:650;margin-bottom:10px}
+.imi-louis .grid{gap:16px}
+
+/* tables: a tinted header, calm rows, the first column stands out */
+.imi-louis table thead th{background:color-mix(in srgb,var(--brand-soft) 55%,var(--card));color:var(--muted);border-bottom:1px solid var(--line);
+  padding:11px 14px;font-size:11.5px;letter-spacing:.06em}
+.imi-louis table td{padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.imi-louis table tbody tr:last-child td{border-bottom:0}
+.imi-louis table td:first-child b,.imi-louis table td:first-child strong{font-weight:650}
+
+/* group rows inside a table (e.g. "The Department: national executive officer"): a real section heading */
+.imi-louis table tr.grp td,.imi-louis table tr[data-grp] td{background:var(--card) !important;color:var(--brand) !important;font:700 12px var(--font) !important;
+  text-transform:uppercase;letter-spacing:.07em;padding:16px 14px 8px !important;border-bottom:2px solid var(--brand-soft) !important;
+  box-shadow:inset 4px 0 0 var(--brand)}
+.imi-louis table tr.grp:hover td,.imi-louis table tr[data-grp]:hover td{background:var(--card) !important}
+
+/* notices: rounded with an accent bar */
+.imi-louis .note,.imi-louis .alert,.imi-louis .warnbox,.imi-louis .ok{border-radius:10px}
+.imi-louis .alert,.imi-louis .warnbox{box-shadow:inset 4px 0 0 var(--warn)}
+.imi-louis .ok{box-shadow:inset 4px 0 0 var(--yes)}
+
+/* pills: a touch lighter */
+.imi-louis .pill{border-radius:99px;font-weight:600;letter-spacing:.01em}
+
+/* the expandable lines inside tables ("Role table neo ..."): a clear link look */
+.imi-louis details > summary{color:var(--brand);font-weight:600}
+.imi-louis details > summary:hover{text-decoration:underline}
+
+/* ROUND 5 (Ethan, 30 Nov 2026): who is signed in sits in the bottom corner of the side navigation, not in the top bar */
+.imi-louis .side-who{display:flex;align-items:center;gap:10px;min-width:0;margin-top:2px;padding-top:12px;border-top:1px solid var(--line);line-height:1.25}
+.imi-louis .side-who .avatar{width:36px;height:36px;font-size:13px}
+.imi-louis .side-who .who-block{min-width:0;flex:1}
+.imi-louis .side-who .who-cap{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.imi-louis .side-who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imi-louis .side-who small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width: 1061px){
+  .imi-louis.side-collapsed .side-who{display:flex;justify-content:center;width:100%}
+  .imi-louis.side-collapsed .side-who .who-block{display:none}
+}
+@media (max-height: 520px){
+  .imi-louis .side-who{display:flex;flex:1 1 100%;margin:0;padding-top:6px}
+  .imi-louis .side-who .who-cap{display:none}
+  .imi-louis .side-who .avatar{width:28px;height:28px;font-size:11px}
+}
+
+/* the link to the manager pages: a quieter twin of the app download (30 Nov 2026) */
+.imi-louis .side-mgr{border-color:var(--line);color:var(--ink)}
+.imi-louis .side-mgr:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+@media (min-width: 1061px){ .imi-louis.side-collapsed .side-mgr{width:48px;padding:0} }
+@media (max-height: 520px){ .imi-louis .side-mgr{min-height:34px;flex:1 1 40%} }

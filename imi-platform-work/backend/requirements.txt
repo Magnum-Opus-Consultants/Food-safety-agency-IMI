@@ -1,0 +1,16 @@
+# Exact versions only (Django 5.2 is a long-term-support release, security fixes to April 2028).
+asgiref==3.13.0
+Django==5.2.19
+djangorestframework==3.18.3
+psycopg==3.3.9
+psycopg-binary==3.3.9
+sqlparse==0.6.1
+# Reporting (28 Nov 2026): the report files, always A4. Pure pip wheels on Ubuntu 24.04 / Python 3.12: no system packages needed.
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+python-docx==1.2.0
+lxml==6.1.3
+typing_extensions==4.16.0
+reportlab==5.1.0
+pillow==13.0.0
+charset-normalizer==3.5.2

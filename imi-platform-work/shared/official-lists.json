@@ -1,0 +1,1335 @@
+{
+ "_note": "FSA IMI official disease and condemnation lists: pick from a menu, never typed; every name and synonym leads to ONE entry (Louis Visagie's requirement). DRAFT for Louis / McAuley to confirm; nothing here is published until FSA confirms. Codes are IMI codes: stable, never reused or renamed (a withdrawn entry stays, marked withdrawn). The official name is the regulation's wording; DAH and WOAH names are kept for cross-reference. Built 2026-11-28 from primary sources (see 'sources').",
+ "list_version": "2026-11-28.1",
+ "status": "DRAFT_TO_CONFIRM",
+ "species_codes": ["Bovine", "Sheep", "Goat", "Pig", "Horse", "Game"],
+ "species_note": "the form's species options (Bovine, Sheep, Pig, Goat); Horse and Game only where the regulation names them",
+ "matching": {
+  "normalise": "lower case, accents removed, every run of characters other than a-z and 0-9 becomes one space, trimmed (as reports/findings.py norm())",
+  "rule": "a normalised code, name or synonym belongs to exactly one entry, except the 'measles' group (C-CBOVIS, C-CCELLULOSAE, C-COVIS): 'measles', 'masels', 'measly carcass' and 'cysticercosis' are resolved by the carcass species",
+  "diseases_at_post_mortem": "a listed disease found at post-mortem (for example tuberculosis lesions) is recorded with its D- code, never as a condition",
+  "legacy_names": {
+   "_note": "the placeholder names of form versions 1 and 2 and where they belong",
+   "Brucellosis": ["D-BRUC"],
+   "Lumpy Skin Disease": ["D-LSD"],
+   "Tuberculosis": ["D-TB"],
+   "Swine Fever": ["D-ASF", "D-CSF"],
+   "Other": []
+  },
+  "legacy_note": "'Swine Fever' cannot be split into African or classical swine fever: such records need a person to decide. A name typed under 'Other' is matched by its synonyms; one that matches nothing stays 'not on the list'."
+ },
+ "dispositions": {
+  "pass": {
+   "label": "Passed",
+   "regulation": "RMR reg 106(3)(a)"
+  },
+  "conditional": {
+   "label": "Conditionally passed, subject to treatment (for example freezing of measles, reg 105)",
+   "regulation": "RMR reg 106(3)(b)"
+  },
+  "partial": {
+   "label": "Partially passed by removing the condemned part (partial condemnation)",
+   "regulation": "RMR reg 106(3)(c)"
+  },
+  "total": {
+   "label": "Totally condemned",
+   "regulation": "RMR reg 106(3)(d)"
+  }
+ },
+ "sources": {
+  "DALRRD-2023": {
+   "title": "List of controlled and notifiable animal diseases in terms of the Animal Diseases Act, 1984 (Act No. 35 of 1984)",
+   "issuer": "Directorate Animal Health, Department of Agriculture, Land Reform and Rural Development (signed Dr Mpho Maja, Director: Animal Health)",
+   "date": "2023-10-30",
+   "kind": "official list (current)",
+   "url": "https://www.nda.gov.za/images/Branches/AgricProducHealthFoodSafety/animal-health/disease-control/list-of-controlled-disease/list-of-controlled-and-notifiable-animal-diseases-2023-1.pdf",
+   "page": "https://www.nda.gov.za/publication/437-list-of-controlled-disease",
+   "accessed": "2026-11-28"
+  },
+  "ADA-1984": {
+   "title": "Animal Diseases Act, 1984 (Act No. 35 of 1984)",
+   "issuer": "Parliament of South Africa",
+   "kind": "act",
+   "section": "s1 definition of 'controlled animal disease': any animal disease in respect of which a control measure has been prescribed, and any animal disease which is not indigenous or native to the Republic",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201503/act-35-1984.pdf",
+   "accessed": "2026-11-28"
+  },
+  "ADR-T2": {
+   "title": "Animal Diseases Regulations (GN R.2026 of 26 September 1986), Table 2: Control measures relating to controlled animal diseases",
+   "issuer": "Minister of Agriculture",
+   "kind": "regulation (in force)",
+   "section": "Table 2, column 1 (animal disease), column 2 (nature and cause), column 3 (susceptible animals); as last amended by GN 2318 of 29 July 2022 (GG 47133)",
+   "url": "https://www.acts.co.za/animal-diseases-act-1984/nr_2026_table_2__control_measu",
+   "consolidation": "https://pmg.org.za/files/RNW2347-2023-06-26-ANNEXURE-B.pdf",
+   "amendment": "https://www.gov.za/sites/default/files/gcis_document/202208/47133gon2318.pdf",
+   "accessed": "2026-11-28"
+  },
+  "ADR-A3": {
+   "title": "Animal Diseases Regulations (GN R.2026 of 1986), Annexure 3: Notifiable animal diseases (regulation 12A)",
+   "issuer": "Minister of Agriculture",
+   "kind": "regulation (in force)",
+   "section": "Annexure 3, substituted by GN R.558 of 22 May 2009 (GG 32234); gives no species",
+   "url": "https://www.acts.co.za/animal-diseases-act-1984/nr_2026_annexure_3__notifiable",
+   "accessed": "2026-11-28"
+  },
+  "AHR-DRAFT-2026": {
+   "title": "Draft Animal Health Regulations under the Animal Health Act, 2002 (Act No. 7 of 2002), GN R.7524, GG 54757",
+   "issuer": "Department of Agriculture",
+   "date": "2026-05-29",
+   "kind": "DRAFT for comment, NOT in force (used for notes only)",
+   "section": "Table 2 (controlled) and Annexure 3 (notifiable)",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/202606/54757reg12002gon7524.pdf",
+   "accessed": "2026-11-28"
+  },
+  "WOAH-1.3": {
+   "title": "WOAH Terrestrial Animal Health Code, Chapter 1.3: Diseases, infections and infestations listed by WOAH",
+   "issuer": "World Organisation for Animal Health",
+   "date": "2022 edition (most recent update adopted 2022)",
+   "kind": "international list",
+   "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/current/chapitre_oie_listed_disease.pdf",
+   "accessed": "2026-11-28"
+  },
+  "DAH-RM-2016": {
+   "title": "Animal Disease Reporting Manual, section 4: Disease codes",
+   "issuer": "Sub-Directorate Epidemiology, Directorate Animal Health (DAFF)",
+   "date": "2016-04-05",
+   "kind": "working document of the state veterinary services (codes used by state vets for national disease reports)",
+   "url": "https://old.dalrrd.gov.za/vetweb/Epidemiology/Reporting%20forms/Disease%20reporting%20%20manual%205Apr2016.pdf",
+   "archived": "https://web.archive.org/web/20241221204230/https://old.dalrrd.gov.za/vetweb/Epidemiology/Reporting%20forms/Disease%20reporting%20%20manual%205Apr2016.pdf",
+   "accessed": "2026-11-28"
+  },
+  "RMR-2004": {
+   "title": "Regulations regarding red meat (Red Meat Regulations), GN R.1072 of 17 September 2004 (GG 26779), under the Meat Safety Act, 2000 (Act No. 40 of 2000)",
+   "issuer": "Minister of Agriculture",
+   "kind": "regulation (in force)",
+   "section": "reg 81 (dead animals; anthrax smear), 82 (controlled disease: red cross permit, state vet notified), 85-104 (primary inspection: 86 cattle, 91 sheep and goats, 96 pigs, 100 horses), 105 (parasitic intermediate stages and treatment), 106 (secondary inspection; outcomes 106(3)), 108 (records; zoonotic and controlled diseases reported to the local state vet on the day of slaughter)",
+   "url": "https://www.gov.za/sites/default/files/gcis_document/201409/26779rg8056gon1072.pdf",
+   "reg_105": "https://www.acts.co.za/meat-safety-act-2000/rm_regs_105_parasitic_intermediate_stages_and_treatment.php",
+   "accessed": "2026-11-28"
+  },
+  "VPH-MANUAL-2007": {
+   "title": "Meat Inspectors Manual: Red Meat, Part II Module 4 'Pathology' (general pathology, with a judgement per condition)",
+   "issuer": "Directorate Veterinary Services, Veterinary Public Health, National Department of Agriculture (editor Dr T. Bergh)",
+   "date": "2007-01",
+   "kind": "national guideline for meat inspectors (RMR reg 85(8), 109: guidelines of the national executive officer)",
+   "note": "the copy on the department's site has no Module 5 'Diseases and conditions'",
+   "url": "https://www.nda.gov.za/images/Branches/AgricProducHealthFoodSafety/veterinary-public-health/vph-manuals/redmeatmanual.pdf",
+   "accessed": "2026-11-28"
+  },
+  "VPH-STUDY-2007": {
+   "title": "Study guide: Red meat examination, Part 2 Module 5 'Diseases and conditions'",
+   "issuer": "Veterinary Public Health, National Department of Agriculture",
+   "date": "2007-01",
+   "kind": "national syllabus: the diseases, parasites and conditions a meat inspector must judge (names only, no judgements)",
+   "url": "https://old.dalrrd.gov.za/vetweb/VPH/Manuals/RedMeatExaminationStudyGuide.pdf",
+   "archived": "https://web.archive.org/web/20250323151150/https://old.dalrrd.gov.za/vetweb/VPH/Manuals/RedMeatExaminationStudyGuide.pdf",
+   "accessed": "2026-11-28"
+  },
+  "VPH-2025": {
+   "title": "Ensuring Food Safety using Science in Veterinary Public Health (World Food Safety Day), Table 1: Critical pathological conditions & contaminants in meat inspection",
+   "issuer": "presentation by Dr Siyabonga Mdhluli (VPH, DALRRD's role)",
+   "date": "2025-05-29",
+   "kind": "presentation (examples of VPH action), not a regulation",
+   "url": "https://knowledgehub.health.gov.za/system/files/2025-06/Dr%20Siyabonga%20Mdhluli.pdf",
+   "accessed": "2026-11-28"
+  }
+ },
+ "diseases": [
+  {
+   "code": "D-ASF",
+   "name": "African swine fever",
+   "as_written": "African swine fever (ASF)",
+   "synonyms": ["ASF", "Afrikaanse varkpes"],
+   "species": ["Pig", "Game"],
+   "species_as_written": "Pigs, wild pigs, bushpigs and warthogs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with African swine fever virus",
+   "dah_code": "A120",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-ANTHRAX",
+   "name": "Anthrax",
+   "as_written": "Anthrax",
+   "synonyms": ["Bacillus anthracis", "Miltsiekte"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Horse", "Game"],
+   "species_as_written": "Cattle, equines, sheep, goats, pigs, ostriches and game",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Anthrax",
+   "dah_code": "B051",
+   "dispositions": ["total"],
+   "judgement": "Total condemnation; the carcass and contaminated material are burnt (VPH 2025). A dead animal gets a blood smear to rule out anthrax before it is flayed or cut up (RMR reg 81(2)).",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016", "RMR-2004", "VPH-2025"]
+  },
+  {
+   "code": "D-AUJESZKY",
+   "name": "Aujeszky's disease",
+   "as_written": "Aujeszky's disease",
+   "synonyms": ["Aujeszky disease", "Pseudorabies"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "species_as_written": "Mainly pigs, but can also affect other animals",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Aujeszky's disease virus",
+   "dah_code": "B052",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-BT",
+   "name": "Bluetongue",
+   "as_written": "Bluetongue",
+   "synonyms": ["Blue tongue", "BT", "Bloutong"],
+   "species": ["Sheep", "Goat", "Bovine", "Game"],
+   "species_as_written": "Annexure 3 gives no species",
+   "controlled": false,
+   "notifiable": true,
+   "woah_listed": true,
+   "woah_name": "Infection with bluetongue virus",
+   "dah_code": "A090",
+   "sources": ["DALRRD-2023", "ADR-A3", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "species: ruminants (not given by the regulation; to confirm)"
+  },
+  {
+   "code": "D-CBPP",
+   "name": "Bovine contagious pleuropneumonia",
+   "as_written": "Bovine contagious pleuropneumonia (CBPP)",
+   "synonyms": ["CBPP", "Contagious bovine pleuropneumonia", "Lungsickness", "Longsiekte", "Mycoplasma mycoides subsp. mycoides SC"],
+   "species": ["Bovine"],
+   "species_as_written": "Cattle",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Mycoplasma mycoides subsp. mycoides SC (Contagious bovine pleuropneumonia)",
+   "dah_code": "A060",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-BMCF",
+   "name": "Bovine malignant catarrhal fever",
+   "as_written": "Bovine malignant catarrhal fever (Snotsiekte)",
+   "synonyms": ["Snotsiekte", "Malignant catarrhal fever", "MCF", "Bovine malignant catarrh"],
+   "species": ["Bovine"],
+   "species_as_written": "Annexure 3 gives no species",
+   "controlled": false,
+   "notifiable": true,
+   "woah_listed": false,
+   "dah_code": "B114",
+   "sources": ["DALRRD-2023", "ADR-A3", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "species: cattle (DAH code is in the cattle group; not given by the regulation)"
+  },
+  {
+   "code": "D-BSE",
+   "name": "Bovine spongiform encephalopathy",
+   "as_written": "Bovine spongiform encephalopathy (BSE)",
+   "synonyms": ["BSE", "Mad cow disease"],
+   "species": ["Bovine"],
+   "species_as_written": "not given in column 3; column 2: 'A nervous disease of cattle associated with the feeding of contaminated ruminant protein'",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Bovine spongiform encephalopathy",
+   "dah_code": "B115",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-BRUC",
+   "name": "Brucellosis",
+   "as_written": "Brucellosis (B. abortus, B. melitensis, B. canis, B. suis)",
+   "synonyms": ["Brucella abortus", "Brucella melitensis", "Brucella suis", "Brucella canis", "Bovine brucellosis", "Contagious abortion", "CA", "Bang's disease", "Besmetlike misgeboorte"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "species_as_written": "Cattle, sheep, goats, pigs and dogs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Brucella abortus, Brucella melitensis and Brucella suis",
+   "dah_code": "B103 (cattle), B152 (sheep and goats, B. melitensis), B253 (pigs)",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "Brucella ovis (ovine epididymitis) is not part of this controlled disease. Positive animals carry the 'C' brand (RMR reg 82(2))."
+  },
+  {
+   "code": "D-CSF",
+   "name": "Classical swine fever",
+   "as_written": "Classical swine fever (CSF)",
+   "synonyms": ["CSF", "European swine fever", "Hog cholera", "Klassieke varkpes"],
+   "species": ["Pig", "Game"],
+   "species_as_written": "Pigs, wild pigs, warthogs and bush pigs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with classical swine fever virus",
+   "dah_code": "A130",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "Table 2 column 1 reads 'European swine fever/Classical swine fever/Hog cholera'"
+  },
+  {
+   "code": "D-CORRIDOR",
+   "name": "Corridor or buffalo disease",
+   "as_written": "Corridor or Buffalo disease",
+   "synonyms": ["Corridor disease", "Buffalo disease", "Theileria parva lawrencei"],
+   "species": ["Bovine", "Game"],
+   "species_as_written": "Cattle and African buffaloes",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Theileria annulata, Theileria orientalis and Theileria parva",
+   "dah_code": "B131",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-ECF",
+   "name": "East Coast fever",
+   "as_written": "East Coast Fever",
+   "synonyms": ["ECF", "Theileria parva parva", "Oostkuskoors"],
+   "species": ["Bovine", "Game"],
+   "species_as_written": "Cattle and African buffaloes",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Theileria annulata, Theileria orientalis and Theileria parva",
+   "dah_code": "B111",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-FMD",
+   "name": "Foot and mouth disease",
+   "as_written": "Foot and mouth disease (FMD)",
+   "synonyms": ["FMD", "Foot-and-mouth disease", "Bek-en-klouseer"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Game"],
+   "species_as_written": "All cloven hooved animals",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with foot and mouth disease virus",
+   "dah_code": "A010",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-JOHNES",
+   "name": "Johne's disease",
+   "as_written": "Johne's disease",
+   "synonyms": ["Paratuberculosis", "Mycobacterium avium subsp. paratuberculosis"],
+   "species": ["Bovine", "Sheep", "Goat"],
+   "species_as_written": "Cattle, sheep and goats",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Paratuberculosis",
+   "dah_code": "B059",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-LSD",
+   "name": "Lumpy skin disease",
+   "as_written": "Lumpy skin disease",
+   "synonyms": ["LSD", "Knopvelsiekte"],
+   "species": ["Bovine"],
+   "species_as_written": "Annexure 3 gives no species",
+   "controlled": false,
+   "notifiable": true,
+   "woah_listed": true,
+   "woah_name": "Infection with lumpy skin disease virus",
+   "dah_code": "A070",
+   "sources": ["DALRRD-2023", "ADR-A3", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "species: cattle (WOAH cattle disease; not given by the regulation)"
+  },
+  {
+   "code": "D-NAGANA",
+   "name": "Nagana",
+   "as_written": "Nagana (Trypanosomiasis)",
+   "synonyms": ["Trypanosomiasis", "Trypanosomosis", "Tsetse-transmitted trypanosomosis", "Trypanosoma congolense", "Trypanosoma vivax", "Trypanosoma brucei"],
+   "species": ["Bovine", "Pig", "Horse", "Game"],
+   "species_as_written": "Cattle, equines, game, dogs and pigs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Trypanosoma brucei, Trypanosoma congolense, Trypanosoma simiae and Trypanosoma vivax",
+   "dah_code": "B070",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-PRRS",
+   "name": "Porcine reproductive and respiratory syndrome",
+   "as_written": "Porcine reproductive and respiratory syndrome (PRRS)",
+   "synonyms": ["PRRS", "Blue ear disease"],
+   "species": ["Pig"],
+   "species_as_written": "Pigs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with porcine reproductive and respiratory syndrome virus",
+   "dah_code": "B257",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-RABIES",
+   "name": "Rabies",
+   "as_written": "Rabies",
+   "synonyms": ["Hondsdolheid", "Rabies virus"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Horse", "Game"],
+   "species_as_written": "All mammals",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with rabies virus",
+   "dah_code": "B058",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-RVF",
+   "name": "Rift Valley fever",
+   "as_written": "Rift valley fever",
+   "synonyms": ["RVF", "Slenkdalkoors"],
+   "species": ["Bovine", "Sheep", "Goat", "Game"],
+   "species_as_written": "Annexure 3 gives no species",
+   "controlled": false,
+   "notifiable": true,
+   "woah_listed": true,
+   "woah_name": "Infection with Rift Valley fever virus",
+   "dah_code": "A080",
+   "sources": ["DALRRD-2023", "ADR-A3", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "species: ruminants (not given by the regulation; to confirm)"
+  },
+  {
+   "code": "D-RINDERPEST",
+   "name": "Rinderpest",
+   "as_written": "Rinderpest",
+   "synonyms": ["Cattle plague", "Runderpes"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Game"],
+   "species_as_written": "All cloven hoofed animals, especially cattle",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with rinderpest virus",
+   "dah_code": "A040",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016", "AHR-DRAFT-2026"],
+   "note": "eradicated worldwide (declared 2011) but still on the list in force; the draft regulations of 29 May 2026 leave it out of Table 2"
+  },
+  {
+   "code": "D-SCRAPIE",
+   "name": "Scrapie",
+   "as_written": "Scrapie",
+   "synonyms": [],
+   "species": ["Sheep", "Goat"],
+   "species_as_written": "Sheep and goats",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Scrapie",
+   "dah_code": "B160",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-SCAB",
+   "name": "Sheep scab",
+   "as_written": "Sheep scab",
+   "synonyms": ["Psoroptes ovis", "Psoroptic mange", "Brandsiekte"],
+   "species": ["Sheep", "Goat"],
+   "species_as_written": "Sheep and goats",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": false,
+   "dah_code": "B170",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-SKINSHEEP",
+   "name": "Skin conditions in sheep",
+   "as_written": "Skin conditions in sheep",
+   "synonyms": [],
+   "species": ["Sheep"],
+   "species_as_written": "Sheep (column 2: any skin condition of sheep with itching, deranged wool or hair, or bare scabby patches)",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": false,
+   "dah_code": "",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-SWERY",
+   "name": "Swine erysipelas",
+   "as_written": "Swine erysipelas",
+   "synonyms": ["Erysipelas", "Diamond skin disease", "Erysipelothrix rhusiopathiae"],
+   "species": ["Pig"],
+   "species_as_written": "Annexure 3 gives no species",
+   "controlled": false,
+   "notifiable": true,
+   "woah_listed": false,
+   "dah_code": "C801",
+   "sources": ["DALRRD-2023", "ADR-A3", "WOAH-1.3", "DAH-RM-2016"]
+  },
+  {
+   "code": "D-SVD",
+   "name": "Swine vesicular disease",
+   "as_written": "Swine vesicular disease",
+   "synonyms": ["SVD"],
+   "species": ["Pig"],
+   "species_as_written": "Pigs",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": false,
+   "dah_code": "A030",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016"],
+   "note": "no longer on the WOAH list (2022 edition)"
+  },
+  {
+   "code": "D-TB",
+   "name": "Tuberculosis",
+   "as_written": "Tuberculosis (in all animals)",
+   "synonyms": ["TB", "Bovine tuberculosis", "bTB", "Mycobacterium bovis", "M. bovis", "Tuberkulose"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Horse", "Game"],
+   "species_as_written": "All animals, except fish, reptiles and amphibians",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": true,
+   "woah_name": "Infection with Mycobacterium tuberculosis complex",
+   "dah_code": "B105 (bovine)",
+   "dispositions": ["total", "partial"],
+   "judgement": "Total condemnation if generalised or with emaciation or fever; partial if localised (VPH 2025). Animals positive on the farm carry the 'T' brand and come under a red cross permit (RMR reg 82); Table 2: infected animals are slaughtered as the responsible state vet determines.",
+   "sources": ["DALRRD-2023", "ADR-T2", "WOAH-1.3", "DAH-RM-2016", "RMR-2004", "VPH-2025"]
+  },
+  {
+   "code": "D-EXOTIC",
+   "name": "Any animal disease or infectious agent not known to occur in South Africa",
+   "as_written": "Any animal disease or infectious agent not known to occur in South Africa.",
+   "synonyms": ["Exotic disease", "Foreign animal disease"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig", "Horse", "Game"],
+   "species_as_written": "any",
+   "controlled": true,
+   "notifiable": false,
+   "woah_listed": false,
+   "dah_code": "",
+   "sources": ["DALRRD-2023", "ADA-1984", "DAH-RM-2016"],
+   "note": "controlled by the Act's own definition (s1). Pick this for a disease that does not occur in South Africa (for example peste des petits ruminants, DAH A050, or sheep pox and goat pox, DAH A100) and describe it on the C015."
+  }
+ ],
+ "diseases_left_out_of_the_red_meat_menu": [
+  {
+   "name": "African horse sickness",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebra",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Contagious equine metritis",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebra",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Dourine",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebra",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Equine infectious anaemia",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebra",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Equine viral arteritis",
+   "list": "controlled",
+   "species_as_written": "Horses",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Equine influenza",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebras",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Glanders",
+   "list": "controlled",
+   "species_as_written": "Equines and Zebra",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Strangles",
+   "list": "notifiable",
+   "species_as_written": "not given",
+   "reason": "equines only: horses are red meat animals under the Red Meat Regulations (reg 100-104) but are not on the IMI species list (Bovine, Sheep, Pig, Goat, Other); add them if FSA inspects horse slaughter"
+  },
+  {
+   "name": "Newcastle disease",
+   "list": "controlled",
+   "species_as_written": "Poultry and birds",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Notifiable avian influenza",
+   "list": "controlled",
+   "species_as_written": "Poultry",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Psittacosis",
+   "list": "controlled",
+   "species_as_written": "All birds but especially the parrot family",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Salmonella Enteritidis",
+   "list": "controlled",
+   "species_as_written": "Poultry and birds",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Salmonella Gallinarum (Fowl typhoid)",
+   "list": "controlled",
+   "species_as_written": "Poultry",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Salmonella Pullorum (Bacillary white diarrhoea)",
+   "list": "controlled",
+   "species_as_written": "Poultry",
+   "reason": "poultry and birds only"
+  },
+  {
+   "name": "Bacterial kidney disease (in fish)",
+   "list": "controlled",
+   "species_as_written": "Trout",
+   "reason": "fish only"
+  },
+  {
+   "name": "Contagious haemopoietic necrosis (in fish)",
+   "list": "controlled",
+   "species_as_written": "Trout",
+   "reason": "fish only"
+  },
+  {
+   "name": "Contagious pancreatic necrosis (in fish)",
+   "list": "controlled",
+   "species_as_written": "Trout",
+   "reason": "fish only"
+  },
+  {
+   "name": "Haemorrhagic septicaemia (in fish)",
+   "list": "controlled",
+   "species_as_written": "Trout (viral haemorrhagic septicaemia of fish, not the cattle disease of the same name)",
+   "reason": "fish only"
+  }
+ ],
+ "condemnation_conditions": [
+  {
+   "code": "C-CBOVIS",
+   "name": "Cysticercus bovis (measles)",
+   "category": "parasite",
+   "synonyms": ["Measles", "Beef measles", "Masels", "Measly carcass", "Bovine cysticercosis", "Cysticercosis", "Cysticercus bovis", "C. bovis", "Taenia saginata"],
+   "species": ["Bovine"],
+   "group": "measles",
+   "dispositions": ["conditional", "total"],
+   "dispositions_status": "FROM_REGULATION",
+   "judgement": "Detain the carcass, head and red offal (cattle and pigs: two more incisions into each M. triceps brachii). Cysts on the majority of the incision surfaces: condemn. Not excessive: passed on condition of freezing (sides at -18 °C for 72 hours or -10 °C for 10 days, or a core temperature below -6 °C), rolled with a red 'M', visible cysts removed (RMR reg 105).",
+   "dah_code": "B106",
+   "sources": ["RMR-2004", "VPH-STUDY-2007", "VPH-2025", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-CCELLULOSAE",
+   "name": "Cysticercus cellulosae (measles)",
+   "category": "parasite",
+   "synonyms": ["Measles", "Pork measles", "Masels", "Measly carcass", "Porcine cysticercosis", "Cysticercosis", "Cysticercus cellulosae", "C. cellulosae", "Taenia solium"],
+   "species": ["Pig"],
+   "group": "measles",
+   "dispositions": ["conditional", "total"],
+   "dispositions_status": "FROM_REGULATION",
+   "judgement": "Detain the carcass, head and red offal (cattle and pigs: two more incisions into each M. triceps brachii). Cysts on the majority of the incision surfaces: condemn. Not excessive: passed on condition of freezing (sides at -18 °C for 72 hours or -10 °C for 10 days, or a core temperature below -6 °C), rolled with a red 'M', visible cysts removed (RMR reg 105).",
+   "dah_code": "B252",
+   "woah_listed": true,
+   "woah_name": "Infection with Taenia solium (Porcine cysticercosis)",
+   "sources": ["RMR-2004", "VPH-STUDY-2007", "VPH-2025", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-COVIS",
+   "name": "Cysticercus ovis (measles)",
+   "category": "parasite",
+   "synonyms": ["Measles", "Sheep measles", "Masels", "Measly carcass", "Ovine cysticercosis", "Cysticercosis", "Cysticercus ovis", "C. ovis", "Taenia ovis"],
+   "species": ["Sheep", "Goat"],
+   "group": "measles",
+   "dispositions": ["conditional", "total"],
+   "dispositions_status": "FROM_REGULATION",
+   "judgement": "Detain the carcass, head and red offal (cattle and pigs: two more incisions into each M. triceps brachii). Cysts on the majority of the incision surfaces: condemn. Not excessive: passed on condition of freezing (sides at -18 °C for 72 hours or -10 °C for 10 days, or a core temperature below -6 °C), rolled with a red 'M', visible cysts removed (RMR reg 105). The extra triceps incisions are for cattle and pigs only.",
+   "sources": ["RMR-2004", "VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-TENUICOLLIS",
+   "name": "Cysticercus tenuicollis (bladder worm)",
+   "category": "parasite",
+   "synonyms": ["Bladder worm", "C. tenuicollis", "Taenia hydatigena"],
+   "species": ["Sheep", "Goat", "Bovine", "Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "A parasitic intermediate stage: RMR reg 105 says detain. Whether its freezing route is used, or only the affected organs are removed: to confirm with McAuley/FSA.",
+   "sources": ["RMR-2004", "VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-COENURUS",
+   "name": "Coenurus cerebralis (gid)",
+   "category": "parasite",
+   "synonyms": ["Gid", "Draaisiekte", "Coenurosis", "Taenia multiceps"],
+   "species": ["Sheep", "Goat"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "A parasitic intermediate stage: RMR reg 105 says detain. Whether its freezing route is used, or only the affected organs are removed: to confirm with McAuley/FSA.",
+   "sources": ["RMR-2004", "VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-HYDATID",
+   "name": "Hydatidosis (hydatid cysts)",
+   "category": "parasite",
+   "synonyms": ["Hydatid cyst", "Hydatid cysts", "Hydatids", "Echinococcosis", "Echinococcus granulosus"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "A parasitic intermediate stage: RMR reg 105 says detain. Whether its freezing route is used, or only the affected organs are removed: to confirm with McAuley/FSA.",
+   "dah_code": "B053",
+   "woah_listed": true,
+   "woah_name": "Infection with Echinococcus granulosus",
+   "sources": ["RMR-2004", "VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-FLUKE",
+   "name": "Fascioliasis (liver fluke)",
+   "category": "parasite",
+   "synonyms": ["Liver fluke", "Fluke", "Fasciola hepatica", "Fasciolosis", "Distomatosis"],
+   "species": ["Bovine", "Sheep", "Goat"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "C621",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-STILESIA",
+   "name": "Stilesia hepatica (liver tapeworm)",
+   "category": "parasite",
+   "synonyms": ["Liver tapeworm", "Stilesia"],
+   "species": ["Sheep", "Goat"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"],
+   "note": "species to confirm"
+  },
+  {
+   "code": "C-MILKSPOT",
+   "name": "Ascaris suum (milk spot liver)",
+   "category": "parasite",
+   "synonyms": ["Milk spot", "Milk spot liver", "Ascariasis"],
+   "species": ["Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-PARAFILARIA",
+   "name": "Parafilariosis (Parafilaria bovicola)",
+   "category": "parasite",
+   "synonyms": ["Parafilaria", "Parafilaria bovicola", "Filariasis"],
+   "species": ["Bovine"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "C622",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-SARCO",
+   "name": "Sarcocystosis (sarcosporidiosis)",
+   "category": "parasite",
+   "synonyms": ["Sarcosporidia", "Sarcosporidiosis", "Sarcocystis"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-ACTINOMYC",
+   "name": "Actinomycosis (lumpy jaw)",
+   "category": "infection",
+   "synonyms": ["Lumpy jaw", "Actinomyces bovis"],
+   "species": ["Bovine", "Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "C618",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-ACTINOBAC",
+   "name": "Actinobacillosis (wooden tongue)",
+   "category": "infection",
+   "synonyms": ["Wooden tongue", "Actinobacillus lignieresii"],
+   "species": ["Bovine", "Sheep"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "C755",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-BLACKQ",
+   "name": "Black quarter (blackleg)",
+   "category": "infection",
+   "synonyms": ["Blackleg", "Sponssiekte", "Clostridium chauvoei"],
+   "species": ["Bovine", "Sheep"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "C614",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-HEARTWATER",
+   "name": "Heartwater",
+   "category": "infection",
+   "synonyms": ["Hartwater", "Ehrlichia ruminantium", "Cowdria ruminantium", "Cowdriosis"],
+   "species": ["Bovine", "Sheep", "Goat"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "B055",
+   "woah_listed": true,
+   "woah_name": "Heartwater",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016", "WOAH-1.3"]
+  },
+  {
+   "code": "C-REDWATER",
+   "name": "Redwater (babesiosis)",
+   "category": "infection",
+   "synonyms": ["Babesiosis", "Rooiwater", "Babesia bovis", "Babesia bigemina"],
+   "species": ["Bovine"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "B102",
+   "woah_listed": true,
+   "woah_name": "Bovine babesiosis",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016", "WOAH-1.3"]
+  },
+  {
+   "code": "C-GALLSICK",
+   "name": "Gall sickness (anaplasmosis)",
+   "category": "infection",
+   "synonyms": ["Anaplasmosis", "Galsiekte", "Anaplasma marginale"],
+   "species": ["Bovine"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "dah_code": "B101",
+   "woah_listed": true,
+   "woah_name": "Bovine anaplasmosis",
+   "sources": ["VPH-STUDY-2007", "DAH-RM-2016", "WOAH-1.3"]
+  },
+  {
+   "code": "C-SALMONELLA",
+   "name": "Salmonellosis (paratyphoid)",
+   "category": "infection",
+   "synonyms": ["Paratyphoid", "Salmonella"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_VPH_2025",
+   "judgement": "Condemnation if systemic (paratyphoid) (VPH 2025); other cases: to confirm.",
+   "sources": ["VPH-STUDY-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-CLA",
+   "name": "Caseous lymphadenitis",
+   "category": "infection",
+   "synonyms": ["CLA", "Corynebacterium pseudotuberculosis"],
+   "species": ["Sheep", "Goat"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not named in the 2007 VPH documents (it has DAH code C705): keep it as a pick? To confirm with McAuley/FSA.",
+   "dah_code": "C705",
+   "sources": ["DAH-RM-2016"]
+  },
+  {
+   "code": "C-EMACIATION",
+   "name": "Emaciation (cachexia)",
+   "category": "systemic",
+   "synonyms": ["Cachexia", "Emaciated"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation of the whole carcass (manual; VPH 2025). Poorness from lack of feed (fat gone, muscles still firm) is not emaciation: condemn only the extreme case (cachexia).",
+   "sources": ["VPH-MANUAL-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-FEVER",
+   "name": "Fever",
+   "category": "systemic",
+   "synonyms": ["Pyrexia", "Febrile carcass"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation suggested: possible underlying disease, and blood-filled meat keeps badly (manual; VPH 2025).",
+   "sources": ["VPH-MANUAL-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-SEPTICAEMIA",
+   "name": "Septicaemia",
+   "category": "systemic",
+   "synonyms": ["Blood poisoning", "Septicemia"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation when the carcass is septicaemic (manual, under pericarditis, peritonitis and metritis).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-PYAEMIA",
+   "name": "Pyaemia",
+   "category": "systemic",
+   "synonyms": ["Pyemia", "Multiple abscesses"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation if the carcass is pyaemic; multiple abscesses in various organs: total (manual; VPH 2025).",
+   "sources": ["VPH-MANUAL-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-TOXAEMIA",
+   "name": "Toxaemia",
+   "category": "systemic",
+   "synonyms": ["Toxemia"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-URAEMIA",
+   "name": "Uraemia",
+   "category": "systemic",
+   "synonyms": ["Uremia", "Urine odour"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Urine smell in the meat (test by boiling); judged as an abnormal odour: detain 24 hours, condemn if the smell remains (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-JAUNDICE",
+   "name": "Icterus (jaundice)",
+   "category": "systemic",
+   "synonyms": ["Jaundice", "Geelsug", "Icteric carcass"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Condemnation (manual: aesthetic reasons); total if due to bile salts (VPH 2025). Yellow fat from carotene in the feed is normal: tell them apart with the phase test.",
+   "sources": ["VPH-MANUAL-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-OEDEMA",
+   "name": "Oedema",
+   "category": "systemic",
+   "synonyms": ["Edema", "Anasarca", "Ascites", "Hydrothorax", "Hydropericardium", "Generalised oedema"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Partial or total condemnation depending on the cause (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ANAEMIA",
+   "name": "Anaemia",
+   "category": "systemic",
+   "synonyms": ["Anemia"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Depends on severity or cause; condemn in an infectious disease or extreme anaemia (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-BLEEDING",
+   "name": "Incomplete bleeding",
+   "category": "systemic",
+   "synonyms": ["Poor bleeding", "Badly bled", "Insufficient bleeding"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "The meat keeps badly and is condemned (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-MORIBUND",
+   "name": "Hypostatic congestion (moribund animal)",
+   "category": "systemic",
+   "synonyms": ["Hypostasis", "Hypostatic staining", "Moribund"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Carcass condemned: the animal was dying or dead before slaughter (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ODOUR",
+   "name": "Abnormal odour",
+   "category": "systemic",
+   "synonyms": ["Meat odour", "Sex odour", "Boar taint", "Medicinal odour", "Feed taint", "Off odour"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Detain 24 hours, boil a piece with fat: condemn if the smell or taste is still objectionable, otherwise pass. Medication smell (withdrawal period not kept): condemn (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-NEOPLASM",
+   "name": "Tumour (neoplasm)",
+   "category": "systemic",
+   "synonyms": ["Neoplasm", "Tumor", "Neoplasia", "Cancer"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Trim or condemn the affected part; widespread (metastatic): total (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-MELANOSIS",
+   "name": "Melanosis",
+   "category": "systemic",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Organs with excess melanin can be condemned for aesthetic reasons (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-HAEMORRHAGES",
+   "name": "Haemorrhages (petechiae, ecchymoses, suggillations)",
+   "category": "systemic",
+   "synonyms": ["Petechiae", "Petechial haemorrhages", "Ecchymoses", "Suggillations"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Partial or total condemnation depending on the cause and the other changes in the carcass (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-UNBORN",
+   "name": "Unborn or immature animal",
+   "category": "systemic",
+   "synonyms": ["Foetus", "Fetus", "Unborn calf", "Immaturity", "Immature carcass"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Meat of unborn animals is not for human consumption (manual). Immaturity: the manual quotes a minimum age of 21 days: to confirm.",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ABSCESS",
+   "name": "Abscess",
+   "category": "organ or local lesion",
+   "synonyms": ["Abscesses", "Abscessation", "Pus"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "A single abscess may be removed if the infection has not spread and pus has not contaminated the carcass; multiple abscesses in various organs: total (manual; VPH 2025).",
+   "sources": ["VPH-MANUAL-2007", "VPH-2025"]
+  },
+  {
+   "code": "C-PNEUMONIA",
+   "name": "Pneumonia",
+   "category": "organ or local lesion",
+   "synonyms": ["Bronchopneumonia", "Pneumonic lungs", "Lung inflammation"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not named in the 2007 VPH documents; the manual's rule for inflammation: condemn the affected organ, total if the inflammation is widespread. To confirm with McAuley/FSA.",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-PLEURITIS",
+   "name": "Pleuritis (pleurisy)",
+   "category": "organ or local lesion",
+   "synonyms": ["Pleurisy"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "The manual treats it as peritonitis: total if the carcass is septicaemic, otherwise the affected part.",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-PERICARDITIS",
+   "name": "Pericarditis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation as it may indicate septicaemia; only the organs (heart, liver, intestines) if the process is localised (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-PERITONITIS",
+   "name": "Peritonitis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Total condemnation if the carcass is septicaemic (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ENTERITIS",
+   "name": "Enteritis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Intestines only if the rest of the carcass is normal; total with general signs (fever, enlarged lymph nodes, hepatitis, nephritis) (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-HEPATITIS",
+   "name": "Hepatitis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Condemn the liver and examine the carcass for related pathology (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-CIRRHOSIS",
+   "name": "Liver cirrhosis or fibrosis",
+   "category": "organ or local lesion",
+   "synonyms": ["Cirrhosis", "Fibrosis", "Fibrotic liver"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Condemn the liver and examine the rest of the carcass (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-TELANGIECTASIS",
+   "name": "Telangiectasis",
+   "category": "organ or local lesion",
+   "synonyms": ["Plum pudding liver", "Telangiectasia"],
+   "species": ["Bovine"],
+   "dispositions": ["partial"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "In serious cases the liver is condemned, for aesthetic reasons only (manual).",
+   "sources": ["VPH-MANUAL-2007", "VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-NEPHRITIS",
+   "name": "Nephritis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Depends on the level of infection and whether the carcass is uraemic or otherwise affected (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-MASTITIS",
+   "name": "Mastitis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "The udder is condemned (adult udders that have lactated as a rule); acute or gangrenous mastitis with systemic changes or spread to the lymph nodes: total (manual).",
+   "dah_code": "C630",
+   "sources": ["VPH-MANUAL-2007", "DAH-RM-2016"]
+  },
+  {
+   "code": "C-METRITIS",
+   "name": "Metritis",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Acute metritis with septicaemia or toxaemia: total; chronic without toxaemia: may pass after detention and secondary inspection (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ARTHRITIS",
+   "name": "Arthritis",
+   "category": "organ or local lesion",
+   "synonyms": ["Arthrosis", "Joint ill", "Polyarthritis"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["conditional", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Judged by the extent of the lesions and the condition of the animal: conditional or total condemnation (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-GANGRENE",
+   "name": "Gangrene",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Carcass and offal rejected unless the gangrene is very localised with no toxaemia (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-MYOPATHY",
+   "name": "Myopathy",
+   "category": "organ or local lesion",
+   "synonyms": ["White muscle disease", "PSE", "Pale soft exudative meat", "Porcine stress syndrome", "PSS", "Muscle degeneration"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Small areas trimmed; severely affected carcasses totally condemned for aesthetic reasons (manual).",
+   "sources": ["VPH-MANUAL-2007", "VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-EMPHYSEMA",
+   "name": "Emphysema",
+   "category": "organ or local lesion",
+   "synonyms": [],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Affected areas condemned (aesthetic); total if from an infectious cause with systemic lesions (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-ENDOCARDITIS",
+   "name": "Valvular endocarditis",
+   "category": "organ or local lesion",
+   "synonyms": ["Endocarditis"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "May indicate a generalised infection: inspect the rest of the carcass for signs of infection (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-RETICULITIS",
+   "name": "Traumatic reticulitis",
+   "category": "organ or local lesion",
+   "synonyms": ["Hardware disease", "Traumatic reticuloperitonitis", "Traumatic reticulopericarditis"],
+   "species": ["Bovine", "Sheep"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-BRUISING",
+   "name": "Bruising and injuries",
+   "category": "injury, dressing or contamination",
+   "synonyms": ["Bruise", "Bruises", "Bruising", "Wounds", "Haematoma", "Fractures", "Injuries"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Bruising is always removed, with attention to deeper damage; extensive bruising may merit total condemnation (manual; VPH 2025). The inspector must consider bruising and injuries (RMR reg 86, 91, 96).",
+   "sources": ["VPH-MANUAL-2007", "VPH-STUDY-2007", "RMR-2004", "VPH-2025"]
+  },
+  {
+   "code": "C-CONTAMINATION",
+   "name": "Contamination",
+   "category": "injury, dressing or contamination",
+   "synonyms": ["Faecal contamination", "Ingesta contamination", "Bile contamination", "Hair or wool contamination", "Soiling"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["partial", "total"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "Visible contamination is cut away (washing does not remove it) (manual, module 2); trim, condemn if extensive (VPH 2025). No sign of contamination may be removed before inspection except under supervision (RMR reg 85(4)).",
+   "sources": ["VPH-MANUAL-2007", "VPH-STUDY-2007", "RMR-2004", "VPH-2025"]
+  },
+  {
+   "code": "C-OVERSTICKING",
+   "name": "Oversticking",
+   "category": "injury, dressing or contamination",
+   "synonyms": ["Back-bleeding", "In-sticking"],
+   "species": ["Pig"],
+   "dispositions": ["partial"],
+   "dispositions_status": "FROM_MANUAL",
+   "judgement": "A blood clot in the chest stains the tissues: the parietal pleura is removed (manual).",
+   "sources": ["VPH-MANUAL-2007"]
+  },
+  {
+   "code": "C-TAILBITE",
+   "name": "Tail bite necrosis",
+   "category": "injury, dressing or contamination",
+   "synonyms": ["Tail biting", "Tail bite"],
+   "species": ["Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"]
+  },
+  {
+   "code": "C-MOULD",
+   "name": "Mould growth",
+   "category": "injury, dressing or contamination",
+   "synonyms": ["Mould", "Mold", "Cladosporium", "Sporotrichum", "Mucor", "Thamnidium", "Penicillium"],
+   "species": ["Bovine", "Sheep", "Goat", "Pig"],
+   "dispositions": ["pass", "conditional", "partial", "total"],
+   "dispositions_status": "TO_CONFIRM",
+   "judgement": "Not given in the regulations or the 2007 manual: to confirm with McAuley/FSA (any outcome of RMR reg 106(3) may apply).",
+   "sources": ["VPH-STUDY-2007"]
+  }
+ ],
+ "condemnation_conditions_not_included": [
+  {
+   "name": "Necrosis, inflammation, degeneration, fatty degeneration, fatty infiltration, calcification, caseation, infarcts, metastasis, bacteraemia, purulent, rigor mortis",
+   "source": "VPH-MANUAL-2007",
+   "reason": "descriptive terms of the manual; the condemnation is recorded under the condition they belong to (for example abscess, tumour, a listed disease)"
+  },
+  {
+   "name": "Poorness",
+   "source": "VPH-MANUAL-2007",
+   "reason": "not a condemnation in itself; the extreme case is recorded as emaciation (cachexia)"
+  },
+  {
+   "name": "Nephrosis, hydronephrosis",
+   "source": "VPH-MANUAL-2007",
+   "reason": "the manual gives no judgement of its own (nephrosis: 'depends on complications'); add if FSA wants them"
+  },
+  {
+   "name": "Omphalophlebitis (navel ill)",
+   "source": "VPH-MANUAL-2007",
+   "reason": "no judgement in the manual; an infection found is recorded as abscess, arthritis, septicaemia or pyaemia"
+  },
+  {
+   "name": "Besnoitiosis, botryomycosis, botulism, calf diphtheria, spirochaetosis, tetanus, Wesselsbron disease, three day stiff sickness, coccidiosis",
+   "source": "VPH-STUDY-2007",
+   "reason": "on the 2007 syllabus but not usual post-mortem condemnation reasons; add if FSA wants them"
+  },
+  {
+   "name": "Biliary fever in horses",
+   "source": "VPH-STUDY-2007",
+   "reason": "equines only"
+  },
+  {
+   "name": "Hypocalcaemia, transport disease, ketosis, pregnancy toxaemia, transport tetanus",
+   "source": "VPH-STUDY-2007",
+   "reason": "metabolic conditions judged at ante-mortem or recorded by their carcass signs (emaciation, oedema, fever...)"
+  },
+  {
+   "name": "Scrotal sepsis, foot rot, uterine prolapse, rectal prolapse, tick toxicosis, bone taint, erythema, mechanical damage, blood splash",
+   "source": "VPH-STUDY-2007",
+   "reason": "local or dressing defects on the 2007 syllabus; add as separate picks if FSA wants them counted"
+  },
+  {
+   "name": "Dead on arrival, dead in pen",
+   "source": "RMR-2004",
+   "reason": "already counted on the ante-mortem lot (A002); RMR reg 81(1): disposed of as condemned material"
+  }
+ ],
+ "open_questions": ["Scope: the menu holds the 25 controlled and notifiable diseases of cattle, sheep, goats and pigs plus the catch-all 'not known to occur in South Africa'; the 8 equine-only diseases are left out. Does FSA inspect horse slaughter? (Louis)", "The Morning question says 'Notifiable disease' but the list holds controlled (Table 2) and notifiable (Annexure 3) diseases; both are reported to the state vet (RMR reg 108). Keep the label or say 'Controlled or notifiable disease'? (Louis/McAuley)", "'Never typed': the phone still offers 'Other: type the name'. Remove it and use the catch-all entry for an exotic disease? (Louis)", "Measles: three entries (C. bovis, C. cellulosae, C. ovis) grouped as 'measles', or one entry? (McAuley)", "RMR reg 105 is written for all parasitic intermediate stages: is the freezing route used for C. ovis, C. tenuicollis, hydatid cysts, Coenurus? (McAuley)", "Every condition marked TO_CONFIRM has no condition-specific rule in the documents found: confirm or give FSA's rule. (McAuley)", "Pneumonia and caseous lymphadenitis are not named in the 2007 national documents; kept as common findings: keep? (McAuley)", "Rinderpest: eradicated worldwide but still on the list in force: keep in the menu? (Louis)", "Species of the notifiable diseases (Annexure 3 gives none): bluetongue and Rift Valley fever ruminants, lumpy skin disease and malignant catarrhal fever cattle, swine erysipelas pigs: confirm. (McAuley)", "The draft Animal Health Regulations of 29 May 2026 (not in force) add vesicular stomatitis (controlled) and rabbit haemorrhagic disease (notifiable) and drop rinderpest: a new list version when they come into force.", "WOAH flags are from the 2022 edition of the Code, chapter 1.3; the DAH codes from the 2016 reporting manual (a working document): check the current editions if FSA reports with them.", "Does FSA or McAuley have its own condemnation list, or the full 2007 manual (the copy online has no Module 5 'Diseases and conditions')? It would replace the conditions marked TO_CONFIRM."]
+}

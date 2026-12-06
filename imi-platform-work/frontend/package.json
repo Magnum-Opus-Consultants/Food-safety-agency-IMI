@@ -1,0 +1,19 @@
+{
+  "name": "imi-frontend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "IMI (Independent Meat Inspection) platform: the front end (Next.js). Talks to the Django back end only through /api.",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3480",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3480"
+  },
+  "engines": {
+    "node": ">=24.19.0 <25"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Applies to the Android (Java/Kotlin) network stack only. The app's own HTTPS calls go through Dart's HttpClient, which does not read
+     this file: the certificate pinning is done in Dart (lib/security/cert_pins.dart). Here: no plain HTTP, no user-installed CAs. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,8 @@
+
+# ---- IMI dev cluster settings (appended by scripts/db-create.sh; the last setting wins) ----
+listen_addresses = '127.0.0.1'
+port = 5434
+unix_socket_directories = '@RUN_DIR@'
+unix_socket_permissions = 0700
+password_encryption = scram-sha-256
+log_line_prefix = '%m [%p] %q%u@%d '

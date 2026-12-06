@@ -1,0 +1,18 @@
+{
+  "name": "imi-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IMI (Independent Meat Inspection) platform: the server side. Slice 1 = red meat Morning.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.19.0 <25"
+  },
+  "scripts": {
+    "test": "sh scripts/run-node.sh --test \"test/*.test.js\"",
+    "migrate": "sh scripts/run-node.sh scripts/migrate.js",
+    "start": "sh scripts/run-node.sh src/index.js"
+  },
+  "dependencies": {
+    "pg": "8.23.0"
+  }
+}

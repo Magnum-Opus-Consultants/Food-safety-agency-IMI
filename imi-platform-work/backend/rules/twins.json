@@ -1,0 +1,1389 @@
+{
+ "_note": "The 173 call sites of the phone test (sections 2,3,4,6,11a,11c,11d,12a,12b,12c,12f) that design 03 section 2.4 names as the specification. class: rule = a server twin test must name 'phone L<line>'; screen = stays a phone-screen check (re-run on the real page); later = Production/End of day/wording correction (later slices). Source: IMI/Research/_build/test_33_three_part_phone.py as of 12 Nov 2026.",
+ "sites": [
+  {
+   "phone_line": 88,
+   "section": "2",
+   "phone_check": "raise-nc",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 89,
+   "section": "2",
+   "phone_check": "back-home",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 91,
+   "section": "2",
+   "phone_check": "dec-may",
+   "class": "rule",
+   "rule": "R7",
+   "server_item": 4
+  },
+  {
+   "phone_line": 92,
+   "section": "2",
+   "phone_check": "pre-missing",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 94,
+   "section": "2",
+   "phone_check": "chillers",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 97,
+   "section": "2",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 98,
+   "section": "2",
+   "phone_check": "ch-over-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 99,
+   "section": "2",
+   "phone_check": "ch-nc-0",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 100,
+   "section": "2",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 101,
+   "section": "2",
+   "phone_check": "ch-over-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 102,
+   "section": "2",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 103,
+   "section": "2",
+   "phone_check": "chillers",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 106,
+   "section": "2",
+   "phone_check": "sterilizers",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 107,
+   "section": "2",
+   "phone_check": "sterilizers",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 108,
+   "section": "2",
+   "phone_check": "handwash",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 109,
+   "section": "2",
+   "phone_check": "handwash",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 112,
+   "section": "2",
+   "phone_check": "Take photo",
+   "class": "rule",
+   "rule": "R4",
+   "server_item": 4
+  },
+  {
+   "phone_line": 116,
+   "section": "2",
+   "phone_check": "pre-complete",
+   "class": "rule",
+   "rule": "R5",
+   "server_item": 4
+  },
+  {
+   "phone_line": 117,
+   "section": "2",
+   "phone_check": "dec-may",
+   "class": "rule",
+   "rule": "R7",
+   "server_item": 4
+  },
+  {
+   "phone_line": 119,
+   "section": "2",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 4
+  },
+  {
+   "phone_line": 121,
+   "section": "2",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R17",
+   "server_item": 7
+  },
+  {
+   "phone_line": 122,
+   "section": "2",
+   "phone_check": "morning-report",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 123,
+   "section": "2",
+   "phone_check": "report-decision",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 124,
+   "section": "2",
+   "phone_check": "morning-report",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 127,
+   "section": "2",
+   "phone_check": "part-morning",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 128,
+   "section": "2",
+   "phone_check": "part-morning",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 133,
+   "section": "3",
+   "phone_check": "pre-fails",
+   "class": "rule",
+   "rule": "R4",
+   "server_item": 4
+  },
+  {
+   "phone_line": 135,
+   "section": "3",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 4
+  },
+  {
+   "phone_line": 137,
+   "section": "3",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 4
+  },
+  {
+   "phone_line": 139,
+   "section": "3",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 4
+  },
+  {
+   "phone_line": 140,
+   "section": "3",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 4
+  },
+  {
+   "phone_line": 142,
+   "section": "3",
+   "phone_check": "dec-text",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 144,
+   "section": "3",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 7
+  },
+  {
+   "phone_line": 145,
+   "section": "3",
+   "phone_check": "report-reasons",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 152,
+   "section": "3",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 155,
+   "section": "3",
+   "phone_check": "nc-desc",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 160,
+   "section": "4",
+   "phone_check": "] input",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 161,
+   "section": "4",
+   "phone_check": "am-lots",
+   "class": "rule",
+   "rule": "R6",
+   "server_item": 4
+  },
+  {
+   "phone_line": 162,
+   "section": "4",
+   "phone_check": "am-lots",
+   "class": "rule",
+   "rule": "R6",
+   "server_item": 4
+  },
+  {
+   "phone_line": 164,
+   "section": "4",
+   "phone_check": "am-lots",
+   "class": "rule",
+   "rule": "R6",
+   "server_item": 4
+  },
+  {
+   "phone_line": 166,
+   "section": "4",
+   "phone_check": "lot-1",
+   "class": "rule",
+   "rule": "R5",
+   "server_item": 4
+  },
+  {
+   "phone_line": 169,
+   "section": "4",
+   "phone_check": "notif-alert-am",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 170,
+   "section": "4",
+   "phone_check": "notif-alert-am",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 172,
+   "section": "4",
+   "phone_check": "notif-alert",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 173,
+   "section": "4",
+   "phone_check": "notif-am-none",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 175,
+   "section": "4",
+   "phone_check": "notif-alert",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 180,
+   "section": "4",
+   "phone_check": "part-morning-extra",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 4
+  },
+  {
+   "phone_line": 181,
+   "section": "4",
+   "phone_check": "part-morning",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 183,
+   "section": "4",
+   "phone_check": "decision-stale",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 184,
+   "section": "4",
+   "phone_check": "morning-report",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 185,
+   "section": "4",
+   "phone_check": "dec-may",
+   "class": "rule",
+   "rule": "R7",
+   "server_item": 4
+  },
+  {
+   "phone_line": 187,
+   "section": "4",
+   "phone_check": "eod-block",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 188,
+   "section": "4",
+   "phone_check": "sum-stale",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 192,
+   "section": "4",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 193,
+   "section": "4",
+   "phone_check": "morning-report",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 195,
+   "section": "4",
+   "phone_check": "part-morning",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 274,
+   "section": "6",
+   "phone_check": "nc-clear",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 277,
+   "section": "6",
+   "phone_check": "nc-save",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 279,
+   "section": "6",
+   "phone_check": "nc-save",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 280,
+   "section": "6",
+   "phone_check": "Minor says the line keeps running",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 283,
+   "section": "6",
+   "phone_check": "nc-report",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 284,
+   "section": "6",
+   "phone_check": "nc-car",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 285,
+   "section": "6",
+   "phone_check": "nc-level",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 288,
+   "section": "6",
+   "phone_check": "report carries",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 291,
+   "section": "6",
+   "phone_check": "part-morning",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 294,
+   "section": "6",
+   "phone_check": "nc-level",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 296,
+   "section": "6",
+   "phone_check": "raise-nc",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 297,
+   "section": "6",
+   "phone_check": "back in the Morning part",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 300,
+   "section": "6",
+   "phone_check": "nc-save",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 301,
+   "section": "6",
+   "phone_check": "nc-imm-rule",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 302,
+   "section": "6",
+   "phone_check": "nc-imm-rule",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 303,
+   "section": "6",
+   "phone_check": "Critical says the line is stopped when you save",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 313,
+   "section": "6",
+   "phone_check": "nc-level",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 314,
+   "section": "6",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 317,
+   "section": "6",
+   "phone_check": "line-stopped",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 318,
+   "section": "6",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 322,
+   "section": "6",
+   "phone_check": "nc-car",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 324,
+   "section": "6",
+   "phone_check": "raise-nc",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 331,
+   "section": "6",
+   "phone_check": "nc-item-desc",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 332,
+   "section": "6",
+   "phone_check": "nc-hist",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 334,
+   "section": "6",
+   "phone_check": "nc-report-desc",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 336,
+   "section": "6",
+   "phone_check": "notice",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 338,
+   "section": "6",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 483,
+   "section": "11a",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 485,
+   "section": "11a",
+   "phone_check": "chiller-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 487,
+   "section": "11a",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 488,
+   "section": "11a",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R2",
+   "server_item": 4
+  },
+  {
+   "phone_line": 489,
+   "section": "11a",
+   "phone_check": "ch-temp-0",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 492,
+   "section": "11a",
+   "phone_check": "ch-ok-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 498,
+   "section": "11a",
+   "phone_check": "} against {lim} °C ({t[-40:]!r})",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 499,
+   "section": "11a",
+   "phone_check": "{key}-row-0",
+   "class": "rule",
+   "rule": "R1",
+   "server_item": 4
+  },
+  {
+   "phone_line": 500,
+   "section": "11a",
+   "phone_check": "no script errors in the limit checks: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 541,
+   "section": "11c",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R7",
+   "server_item": 7
+  },
+  {
+   "phone_line": 544,
+   "section": "11c",
+   "phone_check": "decision-stale",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 4
+  },
+  {
+   "phone_line": 545,
+   "section": "11c",
+   "phone_check": "pre-fails",
+   "class": "rule",
+   "rule": "R3",
+   "server_item": 4
+  },
+  {
+   "phone_line": 546,
+   "section": "11c",
+   "phone_check": "part-morning-extra",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 547,
+   "section": "11c",
+   "phone_check": "prod-stale",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 8
+  },
+  {
+   "phone_line": 549,
+   "section": "11c",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 4
+  },
+  {
+   "phone_line": 552,
+   "section": "11c",
+   "phone_check": "records ONE decision in the history ({n_dec})",
+   "class": "rule",
+   "rule": "R7",
+   "server_item": 7
+  },
+  {
+   "phone_line": 559,
+   "section": "11c",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 564,
+   "section": "11c",
+   "phone_check": "dec-linestop",
+   "class": "rule",
+   "rule": "R9",
+   "server_item": 7
+  },
+  {
+   "phone_line": 566,
+   "section": "11c",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R9",
+   "server_item": 7
+  },
+  {
+   "phone_line": 568,
+   "section": "11c",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R8",
+   "server_item": 7
+  },
+  {
+   "phone_line": 570,
+   "section": "11c",
+   "phone_check": "prod-instruction",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 571,
+   "section": "11c",
+   "phone_check": "head-Cattle",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 574,
+   "section": "11c",
+   "phone_check": "sum-instruction",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 575,
+   "section": "11c",
+   "phone_check": "sum-linestop",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 576,
+   "section": "11c",
+   "phone_check": "raises ONE non-conformance ({n_nc})",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 579,
+   "section": "11c",
+   "phone_check": "dec-linestop",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 582,
+   "section": "11c",
+   "phone_check": "dec-linestop",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 587,
+   "section": "11c",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R15",
+   "server_item": 7
+  },
+  {
+   "phone_line": 588,
+   "section": "11c",
+   "phone_check": "no script errors in the decision checks: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 599,
+   "section": "11d",
+   "phone_check": "notif-alert",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 602,
+   "section": "11d",
+   "phone_check": "notif-alert",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 603,
+   "section": "11d",
+   "phone_check": "notif-mail",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 606,
+   "section": "11d",
+   "phone_check": "the history carries ONE notifiable-disease line for it",
+   "class": "rule",
+   "rule": "R16",
+   "server_item": 9
+  },
+  {
+   "phone_line": 608,
+   "section": "11d",
+   "phone_check": "no wording anywhere on the screen that an e-mail was sent",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 609,
+   "section": "11d",
+   "phone_check": "no script errors in the notifiable checks: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 757,
+   "section": "12a",
+   "phone_check": "part-production",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 758,
+   "section": "12a",
+   "phone_check": "part-production-extra",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 760,
+   "section": "12a",
+   "phone_check": "prod-instruction",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 761,
+   "section": "12a",
+   "phone_check": "prod-instr-text",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 763,
+   "section": "12a",
+   "phone_check": "transparent",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 764,
+   "section": "12a",
+   "phone_check": "prod-instr-reasons",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 765,
+   "section": "12a",
+   "phone_check": "raise-nc",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 766,
+   "section": "12a",
+   "phone_check": "INSTR: every counts and condemnation entry is locked (missing {miss}, still open {nd})",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 767,
+   "section": "12a",
+   "phone_check": "pm-done",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 768,
+   "section": "12a",
+   "phone_check": "prod-done",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 770,
+   "section": "12a",
+   "phone_check": "INSTR: stun-to-bleed and bleeding entries are locked (missing {miss}, still open {nd})",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 771,
+   "section": "12a",
+   "phone_check": "INSTR: the detained list and the production notifiable-disease card are locked (missing {miss}, still open {nd})",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 772,
+   "section": "12a",
+   "phone_check": "p-tabs",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 781,
+   "section": "12a",
+   "phone_check": "INSTR: left-over capture buttons (count, condemnation, sample, detain, timer, complete, notifiable) change NOTHING while the instruction stands",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 783,
+   "section": "12a",
+   "phone_check": "INSTR: typing into left-over capture boxes changes NOTHING while the instruction stands",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 785,
+   "section": "12a",
+   "phone_check": "INSTR: setPath and setKey refuse capture data while the instruction stands",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 789,
+   "section": "12a",
+   "phone_check": "nc-report",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 791,
+   "section": "12a",
+   "phone_check": "prod-instruction",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 792,
+   "section": "12a",
+   "phone_check": "no script errors in the instruction state: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 799,
+   "section": "12a",
+   "phone_check": "prod-instruction",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 800,
+   "section": "12a",
+   "phone_check": "ab-count",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 801,
+   "section": "12a",
+   "phone_check": "shift-picker",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 802,
+   "section": "12a",
+   "phone_check": "no script errors in the {what} tier instruction state: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 810,
+   "section": "12b",
+   "phone_check": "resolve-card",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 811,
+   "section": "12b",
+   "phone_check": "res-record",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 813,
+   "section": "12b",
+   "phone_check": "dec-needres",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 814,
+   "section": "12b",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 817,
+   "section": "12b",
+   "phone_check": "res-record",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 819,
+   "section": "12b",
+   "phone_check": "res-done",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 821,
+   "section": "12b",
+   "phone_check": "Sterilizer 2 replaced",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 823,
+   "section": "12b",
+   "phone_check": "records ONE resolution ({n_res})",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 825,
+   "section": "12b",
+   "phone_check": "dec-needres",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 827,
+   "section": "12b",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R12",
+   "server_item": 7
+  },
+  {
+   "phone_line": 828,
+   "section": "12b",
+   "phone_check": "report-history",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 829,
+   "section": "12b",
+   "phone_check": "INSTR: exactly the one earlier decision is in the report history",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 831,
+   "section": "12b",
+   "phone_check": "Morning decision",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 834,
+   "section": "12b",
+   "phone_check": "prod-instruction",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 835,
+   "section": "12b",
+   "phone_check": "head-Cattle",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 840,
+   "section": "12b",
+   "phone_check": "prod-instruction",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 842,
+   "section": "12b",
+   "phone_check": "INSTR: the earlier count was not changed by the lock",
+   "class": "rule",
+   "rule": "R13",
+   "server_item": 8
+  },
+  {
+   "phone_line": 844,
+   "section": "12b",
+   "phone_check": "dec-needres",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 845,
+   "section": "12b",
+   "phone_check": "no script errors in the resolution walk: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 857,
+   "section": "12c",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 859,
+   "section": "12c",
+   "phone_check": "res-record",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 861,
+   "section": "12c",
+   "phone_check": "dec-record",
+   "class": "rule",
+   "rule": "R9",
+   "server_item": 7
+  },
+  {
+   "phone_line": 863,
+   "section": "12c",
+   "phone_check": "line-stopped",
+   "class": "rule",
+   "rule": "R11",
+   "server_item": 7
+  },
+  {
+   "phone_line": 865,
+   "section": "12c",
+   "phone_check": "decision-now",
+   "class": "rule",
+   "rule": "R10",
+   "server_item": 7
+  },
+  {
+   "phone_line": 866,
+   "section": "12c",
+   "phone_check": "no script errors in the line-stop and resolution walk: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 966,
+   "section": "12f",
+   "phone_check": "prod-nodecision",
+   "class": "rule",
+   "rule": "R14",
+   "server_item": 8
+  },
+  {
+   "phone_line": 968,
+   "section": "12f",
+   "phone_check": "head-Cattle",
+   "class": "rule",
+   "rule": "R14",
+   "server_item": 8
+  },
+  {
+   "phone_line": 970,
+   "section": "12f",
+   "phone_check": "carcass-item",
+   "class": "rule",
+   "rule": "R14",
+   "server_item": 8
+  },
+  {
+   "phone_line": 971,
+   "section": "12f",
+   "phone_check": "sb-item",
+   "class": "rule",
+   "rule": "R14",
+   "server_item": 8
+  },
+  {
+   "phone_line": 973,
+   "section": "12f",
+   "phone_check": "part-production",
+   "class": "rule",
+   "rule": "R14",
+   "server_item": 8
+  },
+  {
+   "phone_line": 974,
+   "section": "12f",
+   "phone_check": "eod-block",
+   "class": "later",
+   "rule": "",
+   "server_item": null
+  },
+  {
+   "phone_line": 976,
+   "section": "12f",
+   "phone_check": "no script errors in the no-decision walk: {errs[:3]}",
+   "class": "screen",
+   "rule": "",
+   "server_item": null
+  }
+ ]
+}

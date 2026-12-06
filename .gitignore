@@ -1,0 +1,35 @@
+# Only the website (imi-platform-work) and the app (imi-flutter) are pushed
+/*
+!/.gitignore
+!/imi-platform-work/
+!/imi-flutter/
+
+# Secrets / signing
+*.jks
+*.keystore
+key.properties
+*.pass
+*.idsig
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build output, deps, caches
+node_modules/
+.dart_tool/
+build/
+.next*/
+.venv/
+__pycache__/
+*.pyc
+.gradle/
+.git.local-history/
+*.apk
+*.aab
+*.mp4
+*.zip
+*.bundle
+*.dump
+.DS_Store

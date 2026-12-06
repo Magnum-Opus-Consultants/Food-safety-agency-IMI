@@ -1,0 +1,29 @@
+# IMI Platform: source files only.
+# Never in git: installed libraries, databases, dumps, secrets, bundles.
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.next/
+.next-practice/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+pgdata/
+*.dump
+*.backup
+*.sqlc
+*.pgdump
+*.sql.gz
+*.bundle
+_bundles/
+.DS_Store
+
+# local build folders (27 Nov 2026)
+frontend/.next-dev-office/
+frontend/.next-server/
+frontend/.next-dev-phonelook/
+frontend/.next-dev-look/
+frontend/.next-look-build/

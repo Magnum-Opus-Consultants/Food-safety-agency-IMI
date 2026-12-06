@@ -1,0 +1,7 @@
+# IMI dev cluster: who may connect, and how. THIS MAC ONLY.
+# There is no "trust" line anywhere. @OSUSER@ is replaced by the Mac's own user name when the cluster is made.
+# TYPE  DATABASE  USER      ADDRESS        METHOD
+# The Mac's own user, through the private socket folder (~/imi-dev/run), proved by the operating system:
+local   all       @OSUSER@                 peer
+# The IMI program and the tests: password only, from this Mac only, one role, the dev database, Django test copy and the postgres maintenance database:
+host    imi_dev,test_imi_dev,postgres   imi_dev   127.0.0.1/32   scram-sha-256

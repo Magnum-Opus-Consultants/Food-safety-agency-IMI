@@ -1,0 +1,2473 @@
+{
+ "_note": "Hand-written expectations from the phone test (IMI/Research/_build/test_33_three_part_phone.py, 12 Nov 2026). BOTH the server rules (backend/rules/morning.py) and the phone rules (frontend/lib/rules/morning.mjs) must pass every vector. 'phone' lists the phone call-site lines each vector twins. The 'agreement' block at the end is NOT hand-written: it is the server's fingerprint of each day, which the phone's code must reproduce byte for byte. D7 (Louis, 13 Nov 2026): a reading is a whole number or has at most 2 decimals, judged on the digits as typed (7.000 is three decimals and refused); the 'judge' vectors stay exact for any value. Codex round 2, finding D (14 Nov 2026): a stop ('not', with reasons) is never refused for missing answers; completeness is required for MAY only. Codex round 2, finding E (14 Nov 2026): the 2-decimal cap (D7) is checked ONLY where a new reading is captured ('parse', server sync and phone input). Readings already accepted are read as before D7, with up to 4 decimals ('parse_stored'), in the evaluation and the fingerprint, so a reading accepted before the change keeps its meaning and its fingerprint (the agreement hash of the day 'readings with 3 and 4 decimals accepted before D7 ...' was made with the rules of fcd79fe, before D7).",
+ "parse": [
+  [
+   "7",
+   "7",
+   null
+  ],
+  [
+   "7,0",
+   "7",
+   null
+  ],
+  [
+   "7.00",
+   "7",
+   null
+  ],
+  [
+   "6,99",
+   "6.99",
+   null
+  ],
+  [
+   "-1",
+   "-1",
+   null
+  ],
+  [
+   "0",
+   "0",
+   null
+  ],
+  [
+   "7,01",
+   "7.01",
+   null
+  ],
+  [
+   "7,004",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "8",
+   "8",
+   null
+  ],
+  [
+   "70",
+   "70",
+   null
+  ],
+  [
+   "99999999999",
+   "99999999999",
+   null
+  ],
+  [
+   "−13",
+   "-13",
+   null
+  ],
+  [
+   "−12",
+   "-12",
+   null
+  ],
+  [
+   "-12,0",
+   "-12",
+   null
+  ],
+  [
+   "-11,99",
+   "-11.99",
+   null
+  ],
+  [
+   "-11,9",
+   "-11.9",
+   null
+  ],
+  [
+   "82,0",
+   "82",
+   null
+  ],
+  [
+   "81,99",
+   "81.99",
+   null
+  ],
+  [
+   "39,9",
+   "39.9",
+   null
+  ],
+  [
+   "40,1",
+   "40.1",
+   null
+  ],
+  [
+   " 6 ",
+   "6",
+   null
+  ],
+  [
+   "-0",
+   "0",
+   null
+  ],
+  [
+   "7.0001",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "7.00004",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "abc",
+   null,
+   "not_a_number"
+  ],
+  [
+   "7,",
+   null,
+   "not_a_number"
+  ],
+  [
+   "+7",
+   null,
+   "not_a_number"
+  ],
+  [
+   "1e1",
+   null,
+   "not_a_number"
+  ],
+  [
+   "--7",
+   null,
+   "not_a_number"
+  ],
+  [
+   "7,0,1",
+   null,
+   "not_a_number"
+  ],
+  [
+   "7 °C",
+   null,
+   "not_a_number"
+  ],
+  [
+   "warm",
+   null,
+   "not_a_number"
+  ],
+  [
+   "",
+   null,
+   "empty"
+  ],
+  [
+   "   ",
+   null,
+   "empty"
+  ],
+  [
+   "1234567890123456",
+   null,
+   "not_a_number"
+  ],
+  [
+   "٧",
+   null,
+   "not_a_number"
+  ],
+  [
+   "٧.٥",
+   null,
+   "not_a_number"
+  ],
+  [
+   "８２",
+   null,
+   "not_a_number"
+  ],
+  [
+   "8२",
+   null,
+   "not_a_number"
+  ],
+  [
+   "7.000",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "12.345",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "7,255",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "-11.999",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "7.25",
+   "7.25",
+   null
+  ],
+  [
+   "7,5",
+   "7.5",
+   null
+  ],
+  [
+   "7.10",
+   "7.1",
+   null
+  ],
+  [
+   "-0,05",
+   "-0.05",
+   null
+  ],
+  [
+   "0.01",
+   "0.01",
+   null
+  ]
+ ],
+ "parse_phone": [
+  483,
+  485,
+  487,
+  492,
+  499,
+  102,
+  103
+ ],
+ "judge": [
+  {
+   "phone": [
+    483,
+    97,
+    98
+   ],
+   "direction": "max",
+   "limit": "7",
+   "cases": [
+    [
+     "7",
+     "ok"
+    ],
+    [
+     "7.0",
+     "ok"
+    ],
+    [
+     "6.99",
+     "ok"
+    ],
+    [
+     "-1",
+     "ok"
+    ],
+    [
+     "0",
+     "ok"
+    ],
+    [
+     "7.01",
+     "out"
+    ],
+    [
+     "7.004",
+     "out"
+    ],
+    [
+     "7.00001",
+     "out"
+    ],
+    [
+     "8",
+     "out"
+    ],
+    [
+     "70",
+     "out"
+    ],
+    [
+     "99999999999",
+     "out"
+    ]
+   ]
+  },
+  {
+   "phone": [
+    492,
+    100,
+    101,
+    102
+   ],
+   "direction": "max",
+   "limit": "-12",
+   "cases": [
+    [
+     "-12",
+     "ok"
+    ],
+    [
+     "-13",
+     "ok"
+    ],
+    [
+     "-11.99",
+     "out"
+    ],
+    [
+     "-11.9",
+     "out"
+    ],
+    [
+     "0",
+     "out"
+    ],
+    [
+     "12",
+     "out"
+    ]
+   ]
+  },
+  {
+   "phone": [
+    498,
+    106,
+    107
+   ],
+   "direction": "min",
+   "limit": "82",
+   "cases": [
+    [
+     "82",
+     "ok"
+    ],
+    [
+     "82.0",
+     "ok"
+    ],
+    [
+     "81.99",
+     "out"
+    ],
+    [
+     "81",
+     "out"
+    ],
+    [
+     "83",
+     "ok"
+    ],
+    [
+     "-82",
+     "out"
+    ]
+   ]
+  },
+  {
+   "phone": [
+    498,
+    108,
+    109
+   ],
+   "direction": "min",
+   "limit": "40",
+   "cases": [
+    [
+     "40",
+     "ok"
+    ],
+    [
+     "39.9",
+     "out"
+    ],
+    [
+     "40.1",
+     "ok"
+    ],
+    [
+     "4",
+     "out"
+    ],
+    [
+     "39",
+     "out"
+    ]
+   ]
+  }
+ ],
+ "lots": [
+  {
+   "phone": [
+    161
+   ],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "12",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "13"
+   },
+   "ok": false,
+   "msg": "The number fit is more than the number inspected."
+  },
+  {
+   "phone": [
+    162
+   ],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "12",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "10"
+   },
+   "ok": true,
+   "msg": "Check: fit 10 + dead on arrival 0 + dead in pen 0 = 10, inspected 12."
+  },
+  {
+   "phone": [
+    164
+   ],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "1x",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "12"
+   },
+   "ok": false,
+   "msg": "Whole numbers only (0 or more)."
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "12",
+    "doa": "",
+    "dip": "",
+    "em": "",
+    "fit": "12"
+   },
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "",
+    "insp": "12",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "12"
+   },
+   "ok": false,
+   "msg": "The lot, the number inspected and the number fit for slaughter are needed."
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": ""
+   },
+   "ok": false,
+   "msg": "The lot, the number inspected and the number fit for slaughter are needed."
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "-3",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "0"
+   },
+   "ok": false,
+   "msg": "Whole numbers only (0 or more)."
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "12",
+    "doa": "1",
+    "dip": "1",
+    "em": "0",
+    "fit": "10"
+   },
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "phone": [],
+   "lot": {
+    "lot": "Lot 1",
+    "insp": "١٢",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "10"
+   },
+   "ok": false,
+   "msg": "Whole numbers only (0 or more)."
+  }
+ ],
+ "base_day": {
+  "chillers": 2,
+  "values": {
+   "pre.chiller.clean#1": {
+    "answer": "yes"
+   },
+   "pre.chiller.clean#2": {
+    "answer": "yes"
+   },
+   "pre.chiller.empty#1": {
+    "answer": "yes"
+   },
+   "pre.chiller.empty#2": {
+    "answer": "yes"
+   },
+   "pre.chiller.product#1": {
+    "answer": "Fresh"
+   },
+   "pre.chiller.temp#1": {
+    "value": "6"
+   },
+   "pre.floor#1": {
+    "answer": "yes"
+   },
+   "pre.ster#1": {
+    "number": "1",
+    "value": "82"
+   },
+   "pre.ster#2": {
+    "number": "2",
+    "value": "83"
+   },
+   "pre.hw#1": {
+    "number": "1",
+    "value": "40"
+   },
+   "pre.hw#2": {
+    "number": "2",
+    "value": "41"
+   },
+   "pre.soap#1": {
+    "answer": "yes"
+   },
+   "pre.stun_eq#1": {
+    "answer": "yes"
+   },
+   "pre.stun_area#1": {
+    "answer": "yes"
+   },
+   "am.declaration#1": {
+    "answer": "yes"
+   },
+   "am.dead#1": {
+    "answer": "no"
+   },
+   "am.welfare#1": {
+    "answer": "no"
+   },
+   "am.water#1": {
+    "answer": "yes"
+   },
+   "am.lot#1": {
+    "lot": "Lot 1",
+    "insp": "12",
+    "doa": "0",
+    "dip": "0",
+    "em": "0",
+    "fit": "12"
+   },
+   "am.notifiable#1": {
+    "status": "none"
+   }
+  }
+ },
+ "days": [
+  {
+   "name": "all in order",
+   "phone": [
+    94,
+    116,
+    117,
+    119
+   ],
+   "patch": {},
+   "expect": {
+    "complete": true,
+    "fails": [],
+    "missing": [],
+    "am_missing": [],
+    "decide": [
+     [
+      "may",
+      "",
+      null
+     ],
+     [
+      "not",
+      "",
+      "reasons_required"
+     ],
+     [
+      "not",
+      "Precaution (test)",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "name": "nothing answered yet",
+   "phone": [
+    91,
+    92
+   ],
+   "replace_values": {},
+   "expect": {
+    "complete": false,
+    "fails": [],
+    "missing_includes": [
+     "Chiller 1: clean?",
+     "Chiller 2: empty and ready?",
+     "Slaughter floor: all equipment clean?",
+     "Sterilizer: at least 2 readings (0 so far)",
+     "Hand-wash basin: at least 2 readings (0 so far)",
+     "Soap at all hand-wash basins?"
+    ],
+    "am_missing": [
+     "answer the 4 questions",
+     "complete the lot details",
+     "answer the notifiable-disease question"
+    ],
+    "decide": [
+     [
+      "may",
+      "",
+      "decision_incomplete"
+     ],
+     [
+      "not",
+      "Reasons (test)",
+      null
+     ],
+     [
+      "not",
+      "",
+      "reasons_required"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "failed sterilizer, basin and floor (section 3)",
+   "phone": [
+    133,
+    135,
+    137,
+    139,
+    140,
+    112
+   ],
+   "patch": {
+    "pre.ster#2": {
+     "number": "2",
+     "value": "80"
+    },
+    "pre.hw#2": {
+     "number": "2",
+     "value": "38"
+    },
+    "pre.floor#1": {
+     "answer": "no"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "missing": [],
+    "am_missing": [],
+    "fails": [
+     "Slaughter floor: all equipment clean: No",
+     "Sterilizer 2: 80 °C is below 82 °C",
+     "Hand-wash basin 2: 38 °C is below 40 °C"
+    ],
+    "photo_wanted": [
+     "pre.floor#1"
+    ],
+    "decide": [
+     [
+      "may",
+      "",
+      "reasons_required"
+     ],
+     [
+      "may",
+      "   ",
+      "reasons_required"
+     ],
+     [
+      "may",
+      "Corrected on the spot (test)",
+      null
+     ],
+     [
+      "not",
+      "",
+      "reasons_required"
+     ],
+     [
+      "not",
+      "Sterilizer below 82 (test)",
+      null
+     ]
+    ]
+   }
+  },
+  {
+   "name": "sterilizer 81 then exactly 82",
+   "phone": [
+    106,
+    107,
+    545
+   ],
+   "patch": {
+    "pre.ster#2": {
+     "number": "2",
+     "value": "81"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Sterilizer 2: 81 °C is below 82 °C"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "name": "hand-wash 39",
+   "phone": [
+    108
+   ],
+   "patch": {
+    "pre.hw#2": {
+     "number": "2",
+     "value": "39"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Hand-wash basin 2: 39 °C is below 40 °C"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "name": "fresh chiller 7,1 is over",
+   "phone": [
+    98
+   ],
+   "patch": {
+    "pre.chiller.temp#1": {
+     "value": "7.1"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Chiller 1: product at 7.1 °C is over the limit (7 °C or below)"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "name": "frozen chiller -11 is over, -12 is OK",
+   "phone": [
+    100,
+    101
+   ],
+   "patch": {
+    "pre.chiller.product#1": {
+     "answer": "Frozen"
+    },
+    "pre.chiller.temp#1": {
+     "value": "-11"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Chiller 1: product at -11 °C is over the limit (-12 °C or below)"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "name": "frozen -12 exactly is OK",
+   "phone": [
+    100
+   ],
+   "patch": {
+    "pre.chiller.product#1": {
+     "answer": "Frozen"
+    },
+    "pre.chiller.temp#1": {
+     "value": "-12"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [],
+    "missing": []
+   }
+  },
+  {
+   "name": "a temperature without Fresh or Frozen does not count (R2)",
+   "phone": [
+    488
+   ],
+   "patch": {
+    "pre.chiller.product#1": null,
+    "pre.chiller.temp#1": {
+     "value": "99"
+    }
+   },
+   "expect": {
+    "complete": false,
+    "fails": [],
+    "missing": [
+     "Chiller 1: Fresh or Frozen?"
+    ]
+   }
+  },
+  {
+   "name": "an empty chiller reading gives no result and is not required",
+   "phone": [
+    488
+   ],
+   "patch": {
+    "pre.chiller.product#1": null,
+    "pre.chiller.temp#1": null
+   },
+   "expect": {
+    "complete": true,
+    "fails": [],
+    "missing": []
+   }
+  },
+  {
+   "name": "a reading that is not a number is missing, never a pass",
+   "phone": [
+    103,
+    487
+   ],
+   "patch": {
+    "pre.chiller.temp#1": {
+     "value": "abc"
+    }
+   },
+   "expect": {
+    "complete": false,
+    "fails": [],
+    "missing": [
+     "Chiller 1: reading is not a number"
+    ]
+   }
+  },
+  {
+   "name": "only one sterilizer reading",
+   "phone": [
+    92
+   ],
+   "patch": {
+    "pre.ster#2": null
+   },
+   "expect": {
+    "complete": false,
+    "fails": [],
+    "missing": [
+     "Sterilizer: at least 2 readings (1 so far)"
+    ]
+   }
+  },
+  {
+   "name": "a sterilizer reading without its number is incomplete",
+   "phone": [],
+   "patch": {
+    "pre.ster#2": {
+     "number": "",
+     "value": "83"
+    }
+   },
+   "expect": {
+    "complete": false,
+    "fails": [],
+    "missing": [
+     "Sterilizer reading incomplete",
+     "Sterilizer: at least 2 readings (1 so far)"
+    ]
+   }
+  },
+  {
+   "name": "three sterilizer readings, one low",
+   "phone": [],
+   "patch": {
+    "pre.ster#3": {
+     "number": "7",
+     "value": "81.99"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Sterilizer 7: 81.99 °C is below 82 °C"
+    ],
+    "missing": []
+   }
+  },
+  {
+   "name": "a yes/no answered No is a failed item (R4)",
+   "phone": [
+    112
+   ],
+   "patch": {
+    "pre.soap#1": {
+     "answer": "no"
+    },
+    "pre.chiller.clean#2": {
+     "answer": "no"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Chiller 2 is not clean",
+     "Soap at all hand-wash basins: No"
+    ],
+    "missing": [],
+    "photo_wanted": []
+   }
+  },
+  {
+   "name": "ante-mortem: an unanswered question",
+   "phone": [
+    185
+   ],
+   "patch": {
+    "am.water#1": null
+   },
+   "expect": {
+    "complete": false,
+    "missing": [],
+    "am_missing": [
+     "answer the 4 questions"
+    ]
+   }
+  },
+  {
+   "name": "ante-mortem: problem answers are shown, not failed items (phone)",
+   "phone": [],
+   "patch": {
+    "am.dead#1": {
+     "answer": "yes"
+    },
+    "am.declaration#1": {
+     "answer": "no"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [],
+    "missing": [],
+    "am_missing": [],
+    "am_problems": [
+     "am.declaration#1",
+     "am.dead#1"
+    ]
+   }
+  },
+  {
+   "name": "ante-mortem: a second, empty lot makes it incomplete (Fable P1)",
+   "phone": [
+    166,
+    185
+   ],
+   "patch": {
+    "am.lot#2": {
+     "lot": "Lot 2",
+     "insp": "",
+     "doa": "",
+     "dip": "",
+     "em": "",
+     "fit": ""
+    }
+   },
+   "expect": {
+    "complete": false,
+    "am_missing": [
+     "complete the lot details"
+    ]
+   }
+  },
+  {
+   "name": "ante-mortem: two valid lots",
+   "phone": [
+    166
+   ],
+   "patch": {
+    "am.lot#2": {
+     "lot": "Lot 2",
+     "insp": "5",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "5"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "am_missing": []
+   }
+  },
+  {
+   "name": "ante-mortem: a removed lot is ignored",
+   "phone": [],
+   "patch": {
+    "am.lot#2": {
+     "removed": true
+    }
+   },
+   "expect": {
+    "complete": true,
+    "am_missing": []
+   }
+  },
+  {
+   "name": "ante-mortem: fit more than inspected",
+   "phone": [
+    161
+   ],
+   "patch": {
+    "am.lot#1": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "13"
+    }
+   },
+   "expect": {
+    "complete": false,
+    "am_missing": [
+     "complete the lot details"
+    ]
+   }
+  },
+  {
+   "name": "notifiable suspected but not named",
+   "phone": [],
+   "patch": {
+    "am.notifiable#1": {
+     "status": "suspected",
+     "disease": ""
+    }
+   },
+   "expect": {
+    "complete": false,
+    "am_missing": [
+     "name the disease"
+    ]
+   }
+  },
+  {
+   "name": "notifiable suspected and named",
+   "phone": [],
+   "patch": {
+    "am.notifiable#1": {
+     "status": "suspected",
+     "disease": "Brucellosis"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "am_missing": []
+   }
+  },
+  {
+   "name": "notifiable not answered",
+   "phone": [],
+   "patch": {
+    "am.notifiable#1": null
+   },
+   "expect": {
+    "complete": false,
+    "am_missing": [
+     "answer the notifiable-disease question"
+    ]
+   }
+  },
+  {
+   "name": "readings with 3 and 4 decimals accepted before D7 keep their meaning (Codex r2 E)",
+   "phone": [],
+   "patch": {
+    "pre.ster#1": {
+     "number": "1",
+     "value": "81.999"
+    },
+    "pre.chiller.temp#1": {
+     "value": "6.9999"
+    }
+   },
+   "expect": {
+    "complete": true,
+    "fails": [
+     "Sterilizer 1: 81.999 °C is below 82 °C"
+    ],
+    "missing": [],
+    "am_missing": [],
+    "decide": [
+     [
+      "may",
+      "",
+      "reasons_required"
+     ],
+     [
+      "not",
+      "Sterilizer 1 below 82 (test)",
+      null
+     ]
+    ]
+   }
+  }
+ ],
+ "stale": [
+  {
+   "phone": [
+    544,
+    549,
+    180
+   ],
+   "name": "a sterilizer changed after the decision puts it out of date; putting it back makes it current again",
+   "decided_on": {},
+   "now": {
+    "pre.ster#2": {
+     "number": "2",
+     "value": "70"
+    }
+   },
+   "stale": true,
+   "back": {},
+   "stale_after_back": false
+  },
+  {
+   "phone": [
+    180
+   ],
+   "name": "a confirmed disease after the decision puts it out of date",
+   "decided_on": {},
+   "now": {
+    "am.notifiable#1": {
+     "status": "confirmed",
+     "disease": "Brucellosis"
+    }
+   },
+   "stale": true,
+   "back": null,
+   "stale_after_back": null
+  },
+  {
+   "phone": [],
+   "name": "7 and 7.00 are the same reading (no false out-of-date)",
+   "decided_on": {},
+   "now": {
+    "pre.chiller.temp#1": {
+     "value": "6.00"
+    }
+   },
+   "stale": false,
+   "back": null,
+   "stale_after_back": null
+  },
+  {
+   "phone": [],
+   "name": "6 and 6.01 are different readings",
+   "decided_on": {},
+   "now": {
+    "pre.chiller.temp#1": {
+     "value": "6.01"
+    }
+   },
+   "stale": true,
+   "back": null,
+   "stale_after_back": null
+  }
+ ],
+ "probe": [
+  {
+   "phone": [
+    966,
+    968,
+    970,
+    971,
+    973
+   ],
+   "latest": null,
+   "stale": false,
+   "outcome": "accepted",
+   "warnings": [
+    "no_decision"
+   ]
+  },
+  {
+   "phone": [
+    547
+   ],
+   "latest": "may",
+   "stale": true,
+   "outcome": "accepted",
+   "warnings": [
+    "decision_out_of_date"
+   ]
+  },
+  {
+   "phone": [],
+   "latest": "may",
+   "stale": false,
+   "outcome": "accepted",
+   "warnings": []
+  },
+  {
+   "phone": [
+    570,
+    571
+   ],
+   "latest": "not",
+   "stale": false,
+   "outcome": "rejected",
+   "reason": "instruction_active"
+  },
+  {
+   "phone": [],
+   "latest": "not",
+   "stale": true,
+   "outcome": "rejected",
+   "reason": "instruction_active"
+  }
+ ],
+ "agreement": {
+  "all in order": "b2f1902364a14be1b74f0ba4d1fdb9d0ff0207d48372bd74ce33c754d714d594",
+  "nothing answered yet": "b87c577333cfec78357165fbda31a30e805a88e6bd3cfeee922405ac3cd2b6a4",
+  "failed sterilizer, basin and floor (section 3)": "847a35f835875710f28b80735d8285a763b9491d87843d01e19635a4653e66bd",
+  "sterilizer 81 then exactly 82": "7d90ee52ba789b886facf4377718906ff90bbd95732ca2668d4d77b4846c6037",
+  "hand-wash 39": "7ab1266fd14bd5b8e6496f7a6a33534c8d06a83f191299e6804d232bb2a78e81",
+  "fresh chiller 7,1 is over": "4a741ab7ff6f747cf2ead8cf85b1f104637a1dd0a7e27771c8612ae96ff29d00",
+  "frozen chiller -11 is over, -12 is OK": "e28321d73d9e9b5045e541cfb3e452e81762432c938464a8aa29efc18dfe542c",
+  "frozen -12 exactly is OK": "b14f8247979bce2f03c2e81b0dd74296903c23cda6b2739758c23485cefc26ce",
+  "a temperature without Fresh or Frozen does not count (R2)": "54cdc95305b1202cc79fdb3f2e68fda49b9b7c4e9c2a536eb021e0b9c030d02c",
+  "an empty chiller reading gives no result and is not required": "472c07f43e0664fb23313fb609407f5fbf6c22de4b68d1e897a2665396b12fb5",
+  "a reading that is not a number is missing, never a pass": "29f672a208e7b2bb88cd878884d9b7ed0859c13a6f04dae5cc4e1a892768ff87",
+  "only one sterilizer reading": "64db0b478d2bd97551145e57b9f055a7161a67bfc87968d2976c5a3f0bac27b3",
+  "a sterilizer reading without its number is incomplete": "5c32775e08667fbfb8c5bc3172507b7ffdd783842ccac11ab7445e06c7a0913f",
+  "three sterilizer readings, one low": "a537f8357b20d18f25c94d6aad02aecf65f756825628ee2224f49dc2bd10e46e",
+  "a yes/no answered No is a failed item (R4)": "0bc40ab10e79047a01cdca07359cd1ac7eb059475f6d15244d10f4d5b219f412",
+  "ante-mortem: an unanswered question": "8bccf52e34714aea98824dd6dc1f01045a49d62aa61f8f28f4c46d0db846edfd",
+  "ante-mortem: problem answers are shown, not failed items (phone)": "ac4e171c7583ea6d9a3acb6f1a9fa52fb84e1ce33ea5121f3771cc77d46caf29",
+  "ante-mortem: a second, empty lot makes it incomplete (Fable P1)": "3aa1f4af6e57274be121b76ad0a37d34b0c04c437c8c442dc25a0b32791d0702",
+  "ante-mortem: two valid lots": "e3919b1412c19cf88e9827bd4e417072426447a25b8be9aeff7b5f168c57ee24",
+  "ante-mortem: a removed lot is ignored": "06fcb3a9a7ca69c84c11fa55168f05986d2b332f0527e14a7115e701284468aa",
+  "ante-mortem: fit more than inspected": "89533f468235c5b16ca6c7dd156814ec287ab3053ae449c9bf580ab3d5fb4ce8",
+  "notifiable suspected but not named": "3ba5ce74ec709526496292407520cf7e70a19d0e30508519634aa8b045e68989",
+  "notifiable suspected and named": "aa98fa945f84803df0a1917acba6a5ff87e28786473fe9d5896b22a25c9239c0",
+  "notifiable not answered": "a7988c5f9dcadccb86cf73ccb3283f7be71b3085ae65f9fbc1b63f0172347156",
+  "readings with 3 and 4 decimals accepted before D7 keep their meaning (Codex r2 E)": "d00897c5fa691d812f8bf0fd69715ae87b5a7b4ded10815faffc20eb79d5093b"
+ },
+ "parse_stored": [
+  [
+   "81.999",
+   "81.999",
+   null
+  ],
+  [
+   "6.9999",
+   "6.9999",
+   null
+  ],
+  [
+   "7,0001",
+   "7.0001",
+   null
+  ],
+  [
+   "7.000",
+   "7",
+   null
+  ],
+  [
+   "7.00004",
+   null,
+   "too_many_decimals"
+  ],
+  [
+   "82",
+   "82",
+   null
+  ],
+  [
+   "x",
+   null,
+   "not_a_number"
+  ]
+ ],
+ "v2": {
+  "_note": "Form version 2 (design addendum 08, Louis's answers of 14 Nov 2026). Judged with backend/formdefs/data/RM-MORNING-v2.json. A case's optional 'settings' is the day's pinned site numbers (R19, R20). The v1 blocks above are FROZEN (formdefs/tests/test_form_v2.py). 'short_readings' (Louis, 14 Nov 2026, the deviation flag): a reading item whose number is PINNED in the day's site numbers ('settings') and has fewer COMPLETE readings than that number; without pinned numbers there is no site number and no deviation.",
+  "base_day": {
+   "chillers": 2,
+   "values": {
+    "pre.facility#1": {
+     "answer": "yes"
+    },
+    "pre.water_supply#1": {
+     "answer": "yes"
+    },
+    "pre.drains#1": {
+     "answer": "yes"
+    },
+    "pre.chiller.clean#1": {
+     "answer": "yes"
+    },
+    "pre.chiller.clean#2": {
+     "answer": "yes"
+    },
+    "pre.chiller.empty#1": {
+     "answer": "yes"
+    },
+    "pre.chiller.empty#2": {
+     "answer": "yes"
+    },
+    "pre.chiller.product#1": {
+     "answer": "Fresh"
+    },
+    "pre.chiller.temp#1": {
+     "value": "6"
+    },
+    "pre.floor#1": {
+     "answer": "yes"
+    },
+    "pre.ster#1": {
+     "number": "1",
+     "value": "83"
+    },
+    "pre.ster#2": {
+     "number": "2",
+     "value": "84"
+    },
+    "pre.ster#3": {
+     "number": "3",
+     "value": "85"
+    },
+    "pre.ster#4": {
+     "number": "4",
+     "value": "86"
+    },
+    "pre.ster#5": {
+     "number": "5",
+     "value": "87"
+    },
+    "pre.hw#1": {
+     "number": "1",
+     "value": "41"
+    },
+    "pre.hw#2": {
+     "number": "2",
+     "value": "42"
+    },
+    "pre.hw#3": {
+     "number": "3",
+     "value": "43"
+    },
+    "pre.hw#4": {
+     "number": "4",
+     "value": "44"
+    },
+    "pre.hw#5": {
+     "number": "5",
+     "value": "45"
+    },
+    "pre.soap#1": {
+     "answer": "yes"
+    },
+    "pre.stun_eq#1": {
+     "answer": "yes"
+    },
+    "pre.stun_area#1": {
+     "answer": "yes"
+    },
+    "am.declaration#1": {
+     "answer": "yes"
+    },
+    "am.dead#1": {
+     "answer": "no"
+    },
+    "am.welfare#1": {
+     "answer": "no"
+    },
+    "am.water#1": {
+     "answer": "yes"
+    },
+    "am.lot#1": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "0",
+     "defects": "",
+     "action": ""
+    },
+    "am.notifiable#1": {
+     "status": "none"
+    }
+   }
+  },
+  "days": [
+   {
+    "name": "v2 all in order",
+    "patch": {},
+    "expect": {
+     "complete": true,
+     "fails": [],
+     "missing": [],
+     "am_missing": [],
+     "hints": [],
+     "lot_findings": [],
+     "decide": [
+      [
+       "may",
+       "",
+       null
+      ],
+      [
+       "not",
+       "Precaution (test)",
+       null
+      ]
+     ],
+     "short_readings": []
+    }
+   },
+   {
+    "name": "v2 R3: 4 sterilizer readings are not enough (default 5)",
+    "patch": {
+     "pre.ster#5": null
+    },
+    "expect": {
+     "complete": false,
+     "missing": [
+      "Sterilizer: at least 5 readings (4 so far)"
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       "decision_incomplete"
+      ],
+      [
+       "not",
+       "Stop (test)",
+       null
+      ]
+     ],
+     "short_readings": []
+    }
+   },
+   {
+    "name": "v2 R3: 6 readings with one low is a failed item, not the all-out hint",
+    "patch": {
+     "pre.ster#6": {
+      "number": "6",
+      "value": "80"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "fails": [
+      "Sterilizer 6: 80 °C is below 82 °C"
+     ],
+     "hints": [],
+     "decide": [
+      [
+       "may",
+       "",
+       "reasons_required"
+      ],
+      [
+       "may",
+       "Fixed (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R3: a site snapshot of 3 with 3 readings is complete",
+    "settings": {
+     "pre.ster": 3,
+     "pre.hw": 3
+    },
+    "patch": {
+     "pre.ster#4": null,
+     "pre.ster#5": null,
+     "pre.hw#4": null,
+     "pre.hw#5": null
+    },
+    "expect": {
+     "complete": true,
+     "missing": [],
+     "decide": [
+      [
+       "may",
+       "",
+       null
+      ]
+     ],
+     "short_readings": []
+    }
+   },
+   {
+    "name": "v2 R3: a site snapshot of 3 with 2 hand-wash readings",
+    "settings": {
+     "pre.ster": 3,
+     "pre.hw": 3
+    },
+    "patch": {
+     "pre.hw#3": null,
+     "pre.hw#4": null,
+     "pre.hw#5": null
+    },
+    "expect": {
+     "complete": false,
+     "missing": [
+      "Hand-wash basin: at least 3 readings (2 so far)"
+     ],
+     "short_readings": [
+      {
+       "item_key": "pre.hw",
+       "required": 3,
+       "complete": 2
+      }
+     ]
+    }
+   },
+   {
+    "name": "v2 R4: facility No is a failed item, wants a photo and gives a hint",
+    "patch": {
+     "pre.facility#1": {
+      "answer": "no"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "fails": [
+      "Facility clean: No"
+     ],
+     "photo_wanted": [
+      "pre.facility#1"
+     ],
+     "hints": [
+      "Food-contact equipment or facility not cleaned (McAuley's list)"
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       "reasons_required"
+      ],
+      [
+       "may",
+       "Cleaned before start (test)",
+       null
+      ],
+      [
+       "not",
+       "Not clean (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R4: facility not answered is missing",
+    "patch": {
+     "pre.facility#1": null
+    },
+    "expect": {
+     "complete": false,
+     "missing": [
+      "Facility clean?"
+     ]
+    }
+   },
+   {
+    "name": "v2 R23: no water and blocked drains give their hints, MAY with a reason is accepted",
+    "patch": {
+     "pre.water_supply#1": {
+      "answer": "no"
+     },
+     "pre.drains#1": {
+      "answer": "no"
+     }
+    },
+    "expect": {
+     "fails": [
+      "Potable water available at the slaughter floor: No",
+      "Drains open and flowing: No"
+     ],
+     "hints": [
+      "No water (McAuley's list)",
+      "Blocked drains (McAuley's list)"
+     ],
+     "decide": [
+      [
+       "may",
+       "Water back on (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R23: all 5 sterilizers OUT gives the hint",
+    "patch": {
+     "pre.ster#1": {
+      "number": "1",
+      "value": "71"
+     },
+     "pre.ster#2": {
+      "number": "2",
+      "value": "72"
+     },
+     "pre.ster#3": {
+      "number": "3",
+      "value": "73"
+     },
+     "pre.ster#4": {
+      "number": "4",
+      "value": "74"
+     },
+     "pre.ster#5": {
+      "number": "5",
+      "value": "75"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "hints": [
+      "All sterilisers not working (McAuley's list)"
+     ],
+     "decide": [
+      [
+       "may",
+       "Repaired (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R23: 4 of 5 sterilizers OUT gives no hint and 4 failed items",
+    "patch": {
+     "pre.ster#1": {
+      "number": "1",
+      "value": "71"
+     },
+     "pre.ster#2": {
+      "number": "2",
+      "value": "72"
+     },
+     "pre.ster#3": {
+      "number": "3",
+      "value": "73"
+     },
+     "pre.ster#4": {
+      "number": "4",
+      "value": "74"
+     }
+    },
+    "expect": {
+     "hints": [],
+     "fails": [
+      "Sterilizer 1: 71 °C is below 82 °C",
+      "Sterilizer 2: 72 °C is below 82 °C",
+      "Sterilizer 3: 73 °C is below 82 °C",
+      "Sterilizer 4: 74 °C is below 82 °C"
+     ]
+    }
+   },
+   {
+    "name": "v2 R8/R23: MAY with every hint triggered and a reason is accepted",
+    "patch": {
+     "pre.facility#1": {
+      "answer": "no"
+     },
+     "pre.water_supply#1": {
+      "answer": "no"
+     },
+     "pre.drains#1": {
+      "answer": "no"
+     },
+     "pre.floor#1": {
+      "answer": "no"
+     },
+     "pre.ster#1": {
+      "number": "1",
+      "value": "71"
+     },
+     "pre.ster#2": {
+      "number": "2",
+      "value": "72"
+     },
+     "pre.ster#3": {
+      "number": "3",
+      "value": "73"
+     },
+     "pre.ster#4": {
+      "number": "4",
+      "value": "74"
+     },
+     "pre.ster#5": {
+      "number": "5",
+      "value": "75"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "hints": [
+      "Food-contact equipment or facility not cleaned (McAuley's list)",
+      "No water (McAuley's list)",
+      "Blocked drains (McAuley's list)",
+      "Food-contact equipment not cleaned, for example split saws (McAuley's list)",
+      "All sterilisers not working (McAuley's list)"
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       "reasons_required"
+      ],
+      [
+       "may",
+       "Inspector's call (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R5: a lot without species is incomplete",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "complete": false,
+     "am_missing": [
+      "complete the lot details"
+     ]
+    }
+   },
+   {
+    "name": "v2 R5: species Other needs its name",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Other",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "am_missing": [
+      "complete the lot details"
+     ]
+    }
+   },
+   {
+    "name": "v2 R5: species Other with its name is complete",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Other",
+      "species_other": "Ostrich (test)",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "complete": true
+    }
+   },
+   {
+    "name": "v2 R5: permits not answered is incomplete",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "am_missing": [
+      "complete the lot details"
+     ]
+    }
+   },
+   {
+    "name": "v2 R5 (Louis Q1): DOA 1 with no action taken blocks MAY, never a stop",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "1",
+      "dip": "0",
+      "em": "0",
+      "fit": "11",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "complete": false,
+     "am_missing": [
+      "Lot / range Lot 1: write the action taken"
+     ],
+     "fails": [],
+     "decide": [
+      [
+       "may",
+       "Reason (test)",
+       "decision_incomplete"
+      ],
+      [
+       "not",
+       "Stop (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R5 (Louis Q1): DOA 1 with the action taken is complete",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "1",
+      "dip": "0",
+      "em": "0",
+      "fit": "11",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": "Carcass removed, vet told (test)"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "am_missing": [],
+     "decide": [
+      [
+       "may",
+       "",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R5 (Louis Q1): a defect described needs the action taken",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "Lame (test)",
+      "action": ""
+     }
+    },
+    "expect": {
+     "am_missing": [
+      "Lot / range Lot 1: write the action taken"
+     ]
+    }
+   },
+   {
+    "name": "v2 R5: permits No is a finding, not a failed item, and needs no action",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "no",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "complete": true,
+     "fails": [],
+     "lot_findings": [
+      {
+       "key": "am.lot#1",
+       "text": "Lot / range Lot 1: permits / removal certificates not present"
+      }
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 R5: procedures No is a finding AND needs the action taken",
+    "patch": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "no",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "expect": {
+     "complete": false,
+     "fails": [],
+     "am_missing": [
+      "Lot / range Lot 1: write the action taken"
+     ],
+     "lot_findings": [
+      {
+       "key": "am.lot#1",
+       "text": "Lot / range Lot 1: ante-mortem procedures not followed correctly"
+      }
+     ]
+    }
+   },
+   {
+    "name": "v2 nothing answered yet",
+    "replace_values": {},
+    "expect": {
+     "complete": false,
+     "missing_includes": [
+      "Facility clean?",
+      "Sterilizer: at least 5 readings (0 so far)",
+      "Hand-wash basin: at least 5 readings (0 so far)"
+     ],
+     "am_missing": [
+      "answer the 4 questions",
+      "complete the lot details",
+      "answer the notifiable-disease question"
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       "decision_incomplete"
+      ],
+      [
+       "not",
+       "Reasons (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 deviation: the site's 5 with 4 sterilizer readings; a stop is accepted, MAY refused",
+    "settings": {
+     "pre.ster": 5,
+     "pre.hw": 5
+    },
+    "patch": {
+     "pre.ster#5": null
+    },
+    "expect": {
+     "complete": false,
+     "short_readings": [
+      {
+       "item_key": "pre.ster",
+       "required": 5,
+       "complete": 4
+      }
+     ],
+     "decide": [
+      [
+       "may",
+       "",
+       "decision_incomplete"
+      ],
+      [
+       "not",
+       "Too few sterilizer readings (test)",
+       null
+      ]
+     ]
+    }
+   },
+   {
+    "name": "v2 deviation: an incomplete reading (number, no temperature) does not count",
+    "settings": {
+     "pre.ster": 3,
+     "pre.hw": 3
+    },
+    "patch": {
+     "pre.hw#3": {
+      "number": "3",
+      "value": ""
+     },
+     "pre.hw#4": null,
+     "pre.hw#5": null
+    },
+    "expect": {
+     "complete": false,
+     "short_readings": [
+      {
+       "item_key": "pre.hw",
+       "required": 3,
+       "complete": 2
+      }
+     ]
+    }
+   },
+   {
+    "name": "v2 deviation: a NOT OK reading is still a complete reading (no deviation)",
+    "settings": {
+     "pre.ster": 5,
+     "pre.hw": 5
+    },
+    "patch": {
+     "pre.ster#2": {
+      "number": "2",
+      "value": "80"
+     }
+    },
+    "expect": {
+     "complete": true,
+     "short_readings": []
+    }
+   },
+   {
+    "name": "v2 deviation: nothing answered with the site's numbers: both short",
+    "settings": {
+     "pre.ster": 2,
+     "pre.hw": 4
+    },
+    "replace_values": {},
+    "expect": {
+     "complete": false,
+     "short_readings": [
+      {
+       "item_key": "pre.ster",
+       "required": 2,
+       "complete": 0
+      },
+      {
+       "item_key": "pre.hw",
+       "required": 4,
+       "complete": 0
+      }
+     ]
+    }
+   }
+  ],
+  "lots": [
+   {
+    "name": "v2 all fields",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "0",
+     "defects": "",
+     "action": ""
+    },
+    "ok": true,
+    "msg": ""
+   },
+   {
+    "name": "last kill more than inspected",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "13",
+     "defects": "",
+     "action": ""
+    },
+    "ok": false,
+    "msg": "The last kill is more than the number inspected."
+   },
+   {
+    "name": "last kill not a whole number",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "1x",
+     "defects": "",
+     "action": ""
+    },
+    "ok": false,
+    "msg": "Whole numbers only (0 or more)."
+   },
+   {
+    "name": "sum note with last kill",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "2",
+     "defects": "",
+     "action": ""
+    },
+    "ok": true,
+    "msg": "Check: fit 12 + dead on arrival 0 + dead in pen 0 + emergency 0 + last kill 2 = 14, inspected 12."
+   },
+   {
+    "name": "sum adds up with last kill",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "10",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "2",
+     "defects": "",
+     "action": ""
+    },
+    "ok": true,
+    "msg": ""
+   },
+   {
+    "name": "species not on the list",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Cat",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "0",
+     "defects": "",
+     "action": ""
+    },
+    "ok": false,
+    "msg": "Choose the species."
+   },
+   {
+    "name": "procedures not answered",
+    "lot": {
+     "lot": "Lot 1",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "",
+     "lk": "0",
+     "defects": "",
+     "action": ""
+    },
+    "ok": false,
+    "msg": "Answer: Ante-mortem procedures followed correctly?"
+   },
+   {
+    "name": "lot name missing",
+    "lot": {
+     "lot": "",
+     "insp": "12",
+     "doa": "0",
+     "dip": "0",
+     "em": "0",
+     "fit": "12",
+     "species": "Bovine",
+     "species_other": "",
+     "permits": "yes",
+     "procedures": "yes",
+     "lk": "0",
+     "defects": "",
+     "action": ""
+    },
+    "ok": false,
+    "msg": "The lot / range number, the number inspected and the number fit for slaughter are needed."
+   }
+  ],
+  "stale": [
+   {
+    "name": "v2 facility changed after the decision puts it out of date",
+    "decided_on": {},
+    "now": {
+     "pre.facility#1": {
+      "answer": "no"
+     }
+    },
+    "stale": true,
+    "back": {},
+    "stale_after_back": false
+   },
+   {
+    "name": "v2 lot species changed puts it out of date",
+    "decided_on": {},
+    "now": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "0",
+      "dip": "0",
+      "em": "0",
+      "fit": "12",
+      "species": "Pig",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": ""
+     }
+    },
+    "stale": true,
+    "back": {},
+    "stale_after_back": false
+   },
+   {
+    "name": "v2 action taken added changes the facts (it is part of the lot)",
+    "decided_on": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "1",
+      "dip": "0",
+      "em": "0",
+      "fit": "11",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": "Removed (test)"
+     }
+    },
+    "now": {
+     "am.lot#1": {
+      "lot": "Lot 1",
+      "insp": "12",
+      "doa": "1",
+      "dip": "0",
+      "em": "0",
+      "fit": "11",
+      "species": "Bovine",
+      "species_other": "",
+      "permits": "yes",
+      "procedures": "yes",
+      "lk": "0",
+      "defects": "",
+      "action": "Removed and vet told (test)"
+     }
+    },
+    "stale": true,
+    "back": {},
+    "stale_after_back": false
+   },
+   {
+    "name": "v2 the pinned site number is part of the facts",
+    "decided_on": {},
+    "now": {},
+    "settings_decided": {
+     "pre.ster": 5,
+     "pre.hw": 5
+    },
+    "settings_now": {
+     "pre.ster": 4,
+     "pre.hw": 5
+    },
+    "stale": true,
+    "back": null,
+    "stale_after_back": null
+   }
+  ],
+  "agreement": {
+   "v2 all in order": "cd2a5ec26ccf266ccf7f3bcc396645d9764dbc429ebc20e1766b4fb8aa92c85c",
+   "v2 R3: 4 sterilizer readings are not enough (default 5)": "8aca3fcff7ffafe2d36f27996a52d7878c85648ef62592d1e3f1851c5477dd5d",
+   "v2 R3: 6 readings with one low is a failed item, not the all-out hint": "71fbd3efa4e81bdb93a98891d7f1a75ebfa2aaf38462f7d3fb646360cca3c0b5",
+   "v2 R3: a site snapshot of 3 with 3 readings is complete": "d59bd01b56f249f6b854d3bc7f1eb218388a6ad769d1c9cef57ea83b1947726f",
+   "v2 R3: a site snapshot of 3 with 2 hand-wash readings": "f4d6e268e0349e8cdc5b9cdec500432f8a4f674650e8c5f6fc49d833f8937cc5",
+   "v2 R4: facility No is a failed item, wants a photo and gives a hint": "d753866836d4a5d141306571105cce73c78ff8afd50fa687827383e5acd198bd",
+   "v2 R4: facility not answered is missing": "eff7e18ad5693800539fa2bd0df558d7370f70f6eec2774082533ec3739159de",
+   "v2 R23: no water and blocked drains give their hints, MAY with a reason is accepted": "3341c962b24601e3c0160f0aa589d23b0eaa8b3f6ffaa924ed623836baa40f47",
+   "v2 R23: all 5 sterilizers OUT gives the hint": "a94ead8475ea70c05e136191dac170c02a1d2030bd80113e63c3c0f9181bc294",
+   "v2 R23: 4 of 5 sterilizers OUT gives no hint and 4 failed items": "ed794afcc9f69fdbdac0faa1ba00a4aef42376370efc6d004bc8f7cc2e872b8b",
+   "v2 R8/R23: MAY with every hint triggered and a reason is accepted": "eb7cdd08366633d6a00cf2e4b67a4fa8d2e5ab98a41bfc9f71c8a11e52a8d543",
+   "v2 R5: a lot without species is incomplete": "31c04ba75035b09e72f2b231be94d55c2455f84dd49b97ade5ce18e8988cc77b",
+   "v2 R5: species Other needs its name": "168b473bdfadf176b78bcc4c1acc5ba3b29c698a3e892b7f6c0a1e632d9369f1",
+   "v2 R5: species Other with its name is complete": "111ebdf037bd2d4255e171623e0439975883b46ba71e8663c3c61fa70c253f4a",
+   "v2 R5: permits not answered is incomplete": "dfc51f2f993659801d6361c781b2d4b7f607e365d92d053cb7d5be029a7b29d7",
+   "v2 R5 (Louis Q1): DOA 1 with no action taken blocks MAY, never a stop": "00978bab4415d7709bfe68490c9314d273f3567985dc3dc5a275fd25469c3443",
+   "v2 R5 (Louis Q1): DOA 1 with the action taken is complete": "10c6fd309dce6479c4a34529c6808b3a730330227ef7badd361749a1be308e85",
+   "v2 R5 (Louis Q1): a defect described needs the action taken": "84caa4ec46f20f12268116c99efbe9e57942a8481e435f0c4c7fa28b54b6ec8b",
+   "v2 R5: permits No is a finding, not a failed item, and needs no action": "797ac62ca1b6886d1a11919da2f8607b1931ace2aa66f424bb0a5a9c24a944ed",
+   "v2 R5: procedures No is a finding AND needs the action taken": "e36f3b6eca122fc4a7c97a465d87ebe0d6e132c845efa278cbfd5cbb4a60e8f4",
+   "v2 nothing answered yet": "f722c425cab03abd2fd27124f11a5093d13c80430d08fc41be61629e7ecef3eb",
+   "v2 deviation: the site's 5 with 4 sterilizer readings; a stop is accepted, MAY refused": "632c7661856dc97b3b26405ef6890cfc4d7346fc68614f6dc81f4c5ae8d31b19",
+   "v2 deviation: an incomplete reading (number, no temperature) does not count": "aeb84d19cf0853248dc7bfd67861ca45c6260e4d8f96b12f864a5ba0bb5d26af",
+   "v2 deviation: a NOT OK reading is still a complete reading (no deviation)": "77f13f415a0bee033603625a9190add84ab8da5fe63333bf6643e35aa1049a88",
+   "v2 deviation: nothing answered with the site's numbers: both short": "13e564addfbade5ab8e8671df9fca94be51af0e6b96457c8548709de74fc00f1"
+  }
+ }
+}
